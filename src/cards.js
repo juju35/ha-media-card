@@ -1207,7 +1207,7 @@ export class MediaCard extends MediaBase {
       );
   }
 
-  // Apple TV and Philips TV remote (`show_remote`): a direction pad with select, then menu, home and play / pause, sent to the
+  // Apple TV, Philips TV and Android TV remote (`show_remote`): a direction pad with select, then menu, home and play / pause, sent to the
   // device's remote entity (remote.send_command).
   _remote(id) {
     const rid = remoteOf(this._hass, id);
@@ -1307,7 +1307,7 @@ export class MediaMiniCard extends MediaCard {
     const { id, s, error } = this._player();
     if (error) return this._errorCard(error);
     const c = this._config;
-    // Apple TV and Philips TV (`show_remote`): a remote button before the controls opens the remote in a popup.
+    // Apple TV, Philips TV and Android TV (`show_remote`): a remote button before the controls opens the remote in a popup.
     const rid = c.show_remote === true ? remoteOf(this._hass, id) : null;
     const remote = rid ? this._btn("open_remote", ICONS.remote, this._t("remote"), { target: rid, disabled: offline(this._s(rid)) }) : "";
     const controls = (remote || "") + (c.show_controls !== false ? this._controls(s, true) : "");
