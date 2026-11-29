@@ -323,4 +323,12 @@ test("Android TV Remote: show_remote sends Android key codes to the device's rem
     hass.calls.map((x) => [x[0], x[1], x[2].entity_id, x[2].command]),
     ["DPAD_UP", "DPAD_LEFT", "DPAD_CENTER", "DPAD_RIGHT", "DPAD_DOWN", "BACK", "HOME", "MEDIA_PLAY_PAUSE"].map((k) => ["remote", "send_command", AREM, k]),
   );
+  // Mini card: the remote button opens the popup, whose keys send the same codes.
+  hass.calls.length = 0;
+  const m = card({ entity: AND, show_remote: true }, hass, mc.MediaMiniCard);
+  assert.match(html(m), /data-action="open_remote" data-target="remote\.den_google_tv"/);
+  click(m, { action: "open_remote", target: AREM });
+  assert.match(html(m), /data-action="remote" data-target="remote\.den_google_tv" data-value="select"/);
+  click(m, { action: "remote", target: AREM, value: "menu" });
+  assert.deepEqual(hass.calls, [["remote", "send_command", { entity_id: AREM, command: "BACK" }]]);
 });

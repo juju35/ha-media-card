@@ -314,12 +314,12 @@ export const memberState = (states, id) => {
 };
 
 // Rooms of the card: the `entities` option, else, for a player that can group, every player of the same
-// integration that can group too (the speakers it can be joined with). The configured `entity` stays among the
-// listed rooms while another one is shown, so a click on its name brings it back.
+// integration that can group too (the speakers it can be joined with). The listed rooms keep their order, the
+// configured `entity` first, whichever room is shown, so a click on the configured player's name brings it back.
 export const roomIds = (hass, config, mainId) => {
   const listed = (Array.isArray(config.entities) ? config.entities : []).map((e) => (typeof e === "string" ? e : e?.entity)).filter(Boolean);
   const own = typeof config.entity === "string" ? [config.entity] : [];
-  if (listed.length) return [...new Set([mainId, ...own, ...listed])].filter((id) => hass.states[id] && (id === mainId || !idleSession(hass, config, id)));
+  if (listed.length) return [...new Set([...own, ...listed, mainId])].filter((id) => hass.states[id] && (id === mainId || !idleSession(hass, config, id)));
   const main = hass.states[mainId];
   if (!has(main, F.GROUPING)) return [];
   const platform = platformOf(hass, mainId);

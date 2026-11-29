@@ -6,7 +6,7 @@
 - Android / Google TV: `show_remote` works for the Android TV Remote integration (`androidtv_remote`), its keys sent as Android key codes (`DPAD_UP`…, `DPAD_CENTER`, `BACK`, `HOME`, `MEDIA_PLAY_PAUSE`) to the device's `remote` entity (#44).
 
 ### Fixes
-- Rooms: with an `entities` list that leaves out the card's `entity`, the configured player stays in Rooms while another room is shown, so a click on its name brings it back (#43).
+- Rooms: with an `entities` list that leaves out the card's `entity`, the configured player stays in Rooms while another room is shown, so a click on its name brings it back; the listed rooms keep their order (the configured player first) whichever room is shown (#43).
 
 ## 1.8.1 - 2026-11-27
 

@@ -230,8 +230,10 @@ test("the configured entity stays in the rooms while another listed room is show
   const h = html(card);
   assert.match(h, /data-action="show_player" data-target="media_player\.living_room"/, "the configured player is still a room");
   assert.match(h, /data-action="show_player" data-target="media_player\.lounge"/);
+  const order = (h) => [...h.matchAll(/data-action="show_player" data-target="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order(h), [LIVING, "media_player.lounge"], "the rooms keep their order");
   click(card, { action: "show_player", target: LIVING });
-  assert.match(html(card), /data-action="show_player" data-target="media_player\.lounge"/);
+  assert.deepEqual(order(html(card)), [LIVING, "media_player.lounge"]);
 });
 
 test("source and sound mode chips select them", () => {
