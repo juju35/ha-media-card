@@ -307,3 +307,20 @@ test("Philips TV: the remote keys are sent as JointSpace keys", () => {
   const m = pmini({ entity: PTV, show_remote: true });
   assert.match(html(m), /data-action="open_remote" data-target="remote\.bedroom_philips_tv_remote"/);
 });
+
+test("Android TV Remote: show_remote sends Android key codes to the device's remote (#44)", () => {
+  const AND = "media_player.den_google_tv";
+  const AREM = "remote.den_google_tv";
+  const st = { ...home(), [AND]: { entity_id: AND, state: "on", attributes: { friendly_name: "Den Google TV", device_class: "tv", supported_features: 21437 } }, [AREM]: { entity_id: AREM, state: "on", attributes: { friendly_name: "Den Google TV" } } };
+  const hass = makeHass(st);
+  hass.entities = { ...hass.entities, [AND]: { entity_id: AND, platform: "androidtv_remote", device_id: "dev_den_tv" }, [AREM]: { entity_id: AREM, platform: "androidtv_remote", device_id: "dev_den_tv" } };
+  assert.doesNotMatch(html(card({ entity: AND }, hass)), /data-action="remote"/);
+  const c = card({ entity: AND, show_remote: true }, hass);
+  const keys = [...html(c).matchAll(/data-action="remote" data-target="remote\.den_google_tv" data-value="([a-z_]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(keys, ["up", "left", "select", "right", "down", "menu", "home", "play_pause"]);
+  for (const k of keys) click(c, { action: "remote", target: AREM, value: k });
+  assert.deepEqual(
+    hass.calls.map((x) => [x[0], x[1], x[2].entity_id, x[2].command]),
+    ["DPAD_UP", "DPAD_LEFT", "DPAD_CENTER", "DPAD_RIGHT", "DPAD_DOWN", "BACK", "HOME", "MEDIA_PLAY_PAUSE"].map((k) => ["remote", "send_command", AREM, k]),
+  );
+});

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 - 2026-11-29
+
+### Features
+- Android / Google TV: `show_remote` works for the Android TV Remote integration (`androidtv_remote`), its keys sent as Android key codes (`DPAD_UP`…, `DPAD_CENTER`, `BACK`, `HOME`, `MEDIA_PLAY_PAUSE`) to the device's `remote` entity (#44).
+
+### Fixes
+- Rooms: with an `entities` list that leaves out the card's `entity`, the configured player stays in Rooms while another room is shown, so a click on its name brings it back (#43).
+
 ## 1.8.1 - 2026-11-27
 
 ### Fixes

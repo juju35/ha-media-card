@@ -101,10 +101,12 @@ export const isAppleTv = (hass, id) => platformOf(hass, id) === "apple_tv";
 // Philips TV (core philips_js): a TV with its remote, its Ambilight light and its switches on the same device.
 export const isPhilips = (hass, id) => platformOf(hass, id) === "philips_js";
 
-// Remote entity of an Apple TV or a Philips TV (the same device). The keys of the card are named after pyatv's
-// remote control (up, down, left, right, select, menu, home, play_pause); a Philips TV takes its JointSpace keys.
-export const REMOTE_PLATFORMS = new Set(["apple_tv", "philips_js"]);
+// Remote entity of an Apple TV, a Philips TV or an Android / Google TV (the same device). The keys of the card are
+// named after pyatv's remote control (up, down, left, right, select, menu, home, play_pause); a Philips TV takes its
+// JointSpace keys, an Android TV Remote its Android key codes.
+export const REMOTE_PLATFORMS = new Set(["apple_tv", "philips_js", "androidtv_remote"]);
 export const REMOTE_COMMANDS = {
+  androidtv_remote: { up: "DPAD_UP", down: "DPAD_DOWN", left: "DPAD_LEFT", right: "DPAD_RIGHT", select: "DPAD_CENTER", menu: "BACK", home: "HOME", play_pause: "MEDIA_PLAY_PAUSE" },
   philips_js: { up: "CursorUp", down: "CursorDown", left: "CursorLeft", right: "CursorRight", select: "Confirm", menu: "Back", home: "Home", play_pause: "PlayPause" },
 };
 export const remoteCommand = (hass, rid, cmd) => REMOTE_COMMANDS[platformOf(hass, rid)]?.[cmd] || cmd;
@@ -312,10 +314,12 @@ export const memberState = (states, id) => {
 };
 
 // Rooms of the card: the `entities` option, else, for a player that can group, every player of the same
-// integration that can group too (the speakers it can be joined with).
+// integration that can group too (the speakers it can be joined with). The configured `entity` stays among the
+// listed rooms while another one is shown, so a click on its name brings it back.
 export const roomIds = (hass, config, mainId) => {
   const listed = (Array.isArray(config.entities) ? config.entities : []).map((e) => (typeof e === "string" ? e : e?.entity)).filter(Boolean);
-  if (listed.length) return [...new Set([mainId, ...listed])].filter((id) => hass.states[id] && (id === mainId || !idleSession(hass, config, id)));
+  const own = typeof config.entity === "string" ? [config.entity] : [];
+  if (listed.length) return [...new Set([mainId, ...own, ...listed])].filter((id) => hass.states[id] && (id === mainId || !idleSession(hass, config, id)));
   const main = hass.states[mainId];
   if (!has(main, F.GROUPING)) return [];
   const platform = platformOf(hass, mainId);

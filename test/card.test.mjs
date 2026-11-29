@@ -224,6 +224,16 @@ test("the entities option lists the rooms, and a click on a room shows that play
   assert.match(html(card), /Track 3 of 12/);
 });
 
+test("the configured entity stays in the rooms while another listed room is shown (#43)", () => {
+  const card = newCard({ entity: LIVING, entities: ["media_player.lounge"] });
+  click(card, { action: "show_player", target: "media_player.lounge" });
+  const h = html(card);
+  assert.match(h, /data-action="show_player" data-target="media_player\.living_room"/, "the configured player is still a room");
+  assert.match(h, /data-action="show_player" data-target="media_player\.lounge"/);
+  click(card, { action: "show_player", target: LIVING });
+  assert.match(html(card), /data-action="show_player" data-target="media_player\.lounge"/);
+});
+
 test("source and sound mode chips select them", () => {
   const hass = makeHass();
   const card = newCard({ entity: "media_player.home_cinema" }, hass);

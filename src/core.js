@@ -118,6 +118,7 @@ export const PLATFORMS = {
   kodi: "Kodi",
   dlna_dmr: "DLNA",
   philips_js: "Philips TV",
+  androidtv_remote: "Android TV",
 };
 
 export const SECTIONS = ["rooms", "source", "queue", "favorites", "remote"];
