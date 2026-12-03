@@ -838,8 +838,8 @@ export class MediaBase extends HTMLElement {
     return `<button class="${cls}" data-action="${action}" title="${esc(label)}" aria-label="${esc(label)}">${svgIcon(icon)}</button>`;
   }
 
-  _btn(action, icon, label, { on = false, disabled = false, big = false, primary = false, target = "", value = "" } = {}) {
-    const cls = ["btn", "round", big && "big", primary && "primary", on && "on", disabled && "disabled"].filter(Boolean).join(" ");
+  _btn(action, icon, label, { on = false, disabled = false, big = false, primary = false, target = "", value = "", extra = "" } = {}) {
+    const cls = ["btn", "round", big && "big", primary && "primary", on && "on", disabled && "disabled", extra].filter(Boolean).join(" ");
     return `<button class="${cls}" data-action="${action}"${target ? ` data-target="${esc(target)}"` : ""}${value ? ` data-value="${esc(value)}"` : ""} title="${esc(label)}" aria-label="${esc(label)}"${
       on ? ' aria-pressed="true"' : ""
     }${disabled ? " disabled" : ""}>${svgIcon(icon)}</button>`;
@@ -868,6 +868,10 @@ export class MediaBase extends HTMLElement {
     if (has(s, F.PREVIOUS_TRACK)) out.push(this._btn("previous", ICONS.previous, this._t("previous"), { disabled: dis, target }));
     out.push(this._playButton(s, { big, target }));
     if (has(s, F.NEXT_TRACK)) out.push(this._btn("next", ICONS.next, this._t("next"), { disabled: dis, target }));
+    // A stop button of its own beside play / pause, as Home Assistant's dialog has since 2026.12, for a player that
+    // can both pause and stop (one that cannot pause already shows stop in place of pause)
+    const active = isPlaying(s) || s?.state === "paused" || s?.state === "buffering";
+    if (!compact && active && has(s, F.STOP) && has(s, F.PAUSE)) out.push(this._btn("stop", ICONS.stop, this._t("stop"), { disabled: dis, target, extra: "stop-own" }));
     if (!compact && has(s, F.REPEAT_SET)) {
       const r = a.repeat || "off";
       out.push(this._btn("repeat", r === "one" ? ICONS.repeat_one : ICONS.repeat, this._t(`repeat_${r === "one" || r === "all" ? r : "off"}`), { on: r !== "off", disabled: dis, target }));
