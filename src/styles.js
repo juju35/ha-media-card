@@ -208,7 +208,7 @@ export const FULL_STYLE = `
   .fav .art ha-icon { --mdc-icon-size: 16px; display: flex; color: var(--mc-accent); }
   /* Narrow card: the stop button of its own goes first (play / pause still stops), so the transport stays on one row. */
   @container (max-width: 380px) {
-    .controls .btn[data-action="stop"]:not(.primary) { display: none; }
+    .controls .btn.stop-own { display: none; }
   }
   /* Narrow card: the artwork shrinks, then the hero stacks. */
   @container (max-width: 340px) {
