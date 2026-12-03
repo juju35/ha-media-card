@@ -65,6 +65,17 @@ test("the full card shows the artwork, the track, the progress, the controls and
   assert.match(h, /With Kitchen/, "subtitle: the other members of the group");
 });
 
+test("a player that can pause and stop gets a stop button of its own while it plays or is paused", () => {
+  const f = { supported_features: mc.F.PLAY | mc.F.PAUSE | mc.F.STOP };
+  const at = (state) => actions(html(newCard({}, makeHass(withState(LIVING, { state }, f)))));
+  assert.ok(at("playing").includes("pause") && at("playing").includes("stop"));
+  assert.ok(at("paused").includes("play") && at("paused").includes("stop"));
+  assert.ok(!at("idle").includes("stop"));
+  // Without pause, stop stands in for pause, once
+  const noPause = actions(html(newCard({}, makeHass(withState(LIVING, { state: "playing" }, { supported_features: mc.F.PLAY | mc.F.STOP })))));
+  assert.equal(noPause.filter((x) => x === "stop").length, 1);
+});
+
 test("buttons the player does not support are not drawn", () => {
   // The receiver: no transport, a volume, sources and sound modes.
   const card = newCard({ entity: "media_player.home_cinema" });

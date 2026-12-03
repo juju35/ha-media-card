@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0 - 2026-12-03
+
+### Features
+- **Stop button**: a player that can both pause and stop gets a stop button of its own on the full card, after *next*, while it plays or is paused — as Home Assistant 2026.12's media dialog. A player that cannot pause keeps stop in place of pause.
+
 ## 1.9.0 - 2026-11-29
 
 ### Features
