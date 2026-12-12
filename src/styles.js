@@ -63,16 +63,15 @@ export const BASE_STYLE = `
   .name { font-size: 16px; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sub { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .warning { padding: 16px; color: color-mix(in srgb, var(--mc-warn) 50%, var(--primary-text-color)); }
-  /* Buttons as in the other ha-* cards: a light tint, never a solid fill; the icon of an active one in the accent color. */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; font: inherit; font-size: 13px;
-         font-weight: 500; padding: 6px 12px; border-radius: 18px; background: color-mix(in srgb, var(--secondary-background-color, rgba(127,127,127,.12)) 80%, transparent);
-         color: var(--primary-text-color); min-width: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  /* No filled button (ha-* charter): an outline on a see-through face, the icon of an active one (and of the main
+     action) in the accent color; the padding is 1 px less than before the outline, so the buttons keep their size. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 13px;
+         font-weight: 500; padding: 5px 11px; border-radius: 18px; box-sizing: border-box; background: transparent;
+         border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); min-width: 0; }
   .btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 12%, var(--secondary-background-color, rgba(127,127,127,.12))); }
-  .btn.primary { background: color-mix(in srgb, var(--mc-accent) 16%, transparent); color: var(--mc-accent-text); }
+  .btn:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 8%, transparent); border-color: color-mix(in srgb, var(--mc-accent) 40%, transparent); }
+  .btn.primary, .btn.on { border-color: color-mix(in srgb, var(--mc-accent) 60%, transparent); color: color-mix(in srgb, var(--mc-accent) 40%, var(--primary-text-color, #212121)); }
   .btn.primary .icon, .btn.on .icon { color: var(--mc-accent); }
-  .btn.on { color: var(--mc-accent-text); }
-  .btn.primary:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 24%, transparent); }
   .btn.round { width: 36px; height: 36px; padding: 0; border-radius: 50%; flex: none; }
   .btn.round.big { width: 48px; height: 48px; }
   .btn.round.big .icon { width: 26px; height: 26px; }
@@ -173,7 +172,7 @@ export const FULL_STYLE = `
   .section-title .chevron { margin-left: auto; width: 16px; height: 16px; transition: transform .2s ease; }
   .section-title.toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
   .rooms { display: flex; flex-direction: column; gap: 8px; }
-  .room { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; min-width: 0;
+  .room { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; min-width: 0;
           background: color-mix(in srgb, var(--secondary-background-color, rgba(127,127,127,.08)) 70%, transparent); }
   .room.current { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mc-accent) 45%, transparent); }
   .room-icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
@@ -202,7 +201,7 @@ export const FULL_STYLE = `
   .q-sub { font-size: 11px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .q-msg { font-size: 12px; color: var(--secondary-text-color); }
   .favs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
-  .fav { justify-content: flex-start; border-radius: 12px; padding: 6px 10px 6px 6px; font-weight: 400; }
+  .fav { justify-content: flex-start; border-radius: 10px; padding: 5px 9px 5px 5px; font-weight: 400; }
   .fav .art { width: 28px; height: 28px; border-radius: 6px; box-shadow: none; }
   .fav .art .icon { width: 16px; height: 16px; }
   .fav .art ha-icon { --mdc-icon-size: 16px; display: flex; color: var(--mc-accent); }
@@ -283,7 +282,7 @@ export const STACK_STYLE = `
 
 export const LIST_STYLE = `
   .plist { display: flex; flex-direction: column; gap: 6px; }
-  .pitem { display: flex; flex-direction: column; gap: 8px; padding: 6px 8px; border-radius: 12px; min-width: 0;
+  .pitem { display: flex; flex-direction: column; gap: 8px; padding: 6px 8px; border-radius: 10px; min-width: 0;
            background: color-mix(in srgb, var(--secondary-background-color, rgba(127,127,127,.08)) 70%, transparent); }
   .pitem.open { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mc-accent) 45%, transparent); }
   .prow { display: flex; align-items: center; gap: 10px; min-width: 0; }
