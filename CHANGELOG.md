@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.1 - 2026-12-12
+
+### Fixes
+- Translations: a card built before its language file had loaded (masonry view, cached view, cold start of the companion app) is now redrawn in its language too, attached to the page or not. A language file that fails to load is fetched again (after 1, 2, 4, 8 then 16 s), and the language picked in Home Assistant is preloaded along with the page's. The visual editors relabel their fields once the translations are in.
+- Buttons follow the ha-* charter: an outline on a see-through face instead of a frosted fill, the main and active ones with an accent outline and their icon in the accent; same size, hover tints the face lightly. Favourites, rooms and players in lists use the 10 px tile radius.
+
 ## 1.10.0 - 2026-12-03
 
 ### Features

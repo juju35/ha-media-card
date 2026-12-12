@@ -789,3 +789,43 @@ test("title_overflow: in both visual editors, default values kept out of the YAM
     assert.deepEqual({ ...events[0].detail.config }, { entity: LIVING });
   }
 });
+
+test("visual editors: drawn before the language's translations were in, relabelled once they are (same config)", () => {
+  const fr = mc.STRINGS.fr;
+  const saved = { ...fr };
+  // The French texts not loaded yet: the table holds none of its own (English shows through).
+  for (const k of Object.keys(fr)) delete fr[k];
+  try {
+    const config = { entity: LIVING, language: "fr" };
+    const ed = new mc.MediaCardEditor();
+    const form = { listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } };
+    const create = mc.document.createElement;
+    mc.document.createElement = (t) => (t === "ha-form" ? form : create(t));
+    ed.appendChild = () => {};
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    mc.document.createElement = create;
+    const first = form.schema;
+    const label = form.computeLabel;
+    Object.assign(fr, saved);
+    // The redraw of the split translations: setConfig with the same config object.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, first, "schema set again");
+    assert.notEqual(form.computeLabel, label, "label function set again");
+  } finally {
+    Object.assign(fr, saved);
+  }
+});
+
+test("charter: no filled button — an outline on a see-through face, at rest and active; 10 px tiles", () => {
+  const css = [mc.BASE_STYLE, mc.FULL_STYLE, mc.LIST_STYLE, mc.STACK_STYLE, mc.MINI_STYLE, mc.DIALOG_STYLE].join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, sel, body] of css.matchAll(/([^{}]*\.btn\b[^{}]*)\{([^}]*)\}/g)) {
+    if (/:hover/.test(sel)) continue;
+    const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+    if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+  }
+  const rule = (sel) => css.match(new RegExp(`(?:^|[}\\s])${sel.replace(/[.()]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
+  assert.match(rule(".btn"), /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+  assert.match(rule(".btn.primary, .btn.on"), /border-color: color-mix\(in srgb, var\(--mc-accent\) 60%, transparent\)/);
+  for (const sel of [".fav", ".room", ".pitem"]) assert.match(rule(sel), /border-radius: 10px/, sel);
+});
