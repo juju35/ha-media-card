@@ -458,7 +458,7 @@ test("the classic header (illustration: false): 40 px icon in a tinted circle, s
 test("the illustrated header: media room, the player's own device, state pill in the icon colour after the title", () => {
   const h = html(newCard());
   assert.match(h, /<div class="banner">/);
-  assert.match(h, /<svg class="mc-scene" viewBox="0 0 200 80"/);
+  assert.match(h, /<svg class="mc-scene" viewBox="200 0 230 80"/);
   assert.match(h, /<div class="mc-floor"/, "the 10 px ground strip");
   assert.match(h, /<svg class="mc-dev" x="[\d.]+" y="[\d.]+" width="[\d.]+" height="\d+"/, "the device picture, placed big in the scene");
   assert.match(h, /class="meter m0"/, "the TV's equalizer moves while playing");

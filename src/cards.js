@@ -2,7 +2,7 @@
 // Cards
 // ---------------------------------------------------------------------------
 import { CONFIRM_GUARD_MS, DEFAULT_COLLAPSED, F, ICONS, PENDING_MS, PLATFORMS } from "./core.js";
-import { ALEXA_STYLE, DEVICE_PICTURES, FINISH, PHILIPS_STYLE, PICTURES, REMOTE_POPUP_STYLE, REMOTE_STYLE, SCENE_STYLE, accentStyle, alexaExtras, artOf, cssUrl, deviceOf, duration, esc, familyOf, favoritesOf, favoritesSensor, findPlayer, fmtTime, groupOf, has, iconClass, isActive, isAlexaGroup, isAppleTv, isJellyfin, isMusicAssistant, isNight, isOff, isPlaying, isStacked, kindFor, lang, listedPlayers, memberState, nameOf, offline, philipsExtras, platformOf, position, remoteCommand, remoteOf, roomIds, sameDeps, sceneDevice, sceneSvg, stackedPlayers, statusClass, svgIcon, t, textWidth, volPct } from "./helpers.js";
+import { ALEXA_STYLE, DEVICE_PICTURES, FINISH, PHILIPS_STYLE, PICTURES, REMOTE_POPUP_STYLE, REMOTE_STYLE, SCENE_STYLE, accentStyle, alexaExtras, artOf, cssUrl, deviceOf, duration, esc, familyOf, favoritesOf, favoritesSensor, findPlayer, fitScene, fmtTime, groupOf, has, iconClass, isActive, isAlexaGroup, isAppleTv, isJellyfin, isMusicAssistant, isNight, isOff, isPlaying, isStacked, kindFor, lang, listedPlayers, memberState, nameOf, offline, philipsExtras, platformOf, position, remoteCommand, remoteOf, roomIds, sameDeps, sceneDevice, sceneSvg, stackedPlayers, statusClass, svgIcon, t, textWidth, volPct } from "./helpers.js";
 import { ANIM_STYLE, BASE_STYLE, DIALOG_STYLE, FOCUS_SELECTOR, FULL_STYLE, LIST_STYLE, MINI_STYLE, PLAYER_ACTIONS, REPEAT_NEXT, STACK_STYLE, focusKey, morph, watchOutside } from "./styles.js";
 import { STRINGS } from "./i18n/strings.js";
 
@@ -653,7 +653,7 @@ export class MediaBase extends HTMLElement {
     const screen = st === "playing" || st === "buffering" ? "play" : st === "paused" ? "pause" : st === "on" || st === "idle" ? "lit" : "off";
     const device = sceneDevice(draw(on, FINISH.dark), kind, family, this._uid);
     const night = isNight(this._hass, this._config);
-    return `<div class="banner${night ? " night" : ""}">${sceneSvg({ device, tv: !(!family && kind === "tv"), screen })}<div class="htext">${text}</div>${this._zoomButton()}</div>`;
+    return `<div class="banner${night ? " night" : ""}">${sceneSvg({ device, tv: !(!family && kind === "tv"), screen, night })}<div class="htext">${text}</div>${this._zoomButton()}</div>`;
   }
 
   // The banner's styles, only when it is shown (the mini card leaves more of its width to the title).
@@ -1044,6 +1044,7 @@ export class MediaCard extends MediaBase {
       t.classList.add("dot-only");
       if (title + pills() <= room) t.classList.remove("below");
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .sub, .bst, .zoom)", 0.45);
   }
 
   _stateChip(id, s) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0 - 2026-12-22
+
+### Features
+- The media room of the illustrated header is redrawn, day and night: striped wallpaper, two prints, a plant and a wooden TV console with its records.
+- The player's own device stands bigger beside the TV, whose equalizer rests under a pause sign while paused; a television takes the TV's place, with a small speaker.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.10.1 - 2026-12-12
 
 ### Fixes
