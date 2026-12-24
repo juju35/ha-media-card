@@ -8,14 +8,12 @@
   with a TV console, a television and framed prints.
 - While it plays, sound waves leave the device, lit in the colour of the source (Spotify green…); a pause sign shows while
   it is paused.
+- **Device picture**: a `picture` option picks the drawn device of the card's player (`speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, an Echo or a HomePod), whatever its model and `device_class`; it is in both visual editors. `pictures` sets it by entity, for several players and rooms (YAML only) (#57).
+- Google Home Mini and Nest Mini speakers get a picture of their own; a Xiaomi Mi Box is drawn as a streaming box instead of a TV, and a Yamaha RX-V receiver with no `device_class` (MusicCast) as a receiver instead of a speaker.
 
 ### Fixes
 
 - The picture fades where the text begins, so that a long title or status stays readable over it.
-
-### Features
-- **Device picture**: a `picture` option picks the drawn device of the card's player (`speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, an Echo or a HomePod), whatever its model and `device_class`; it is in both visual editors. `pictures` sets it by entity, for several players and rooms (YAML only) (#57).
-- Google Home Mini and Nest Mini speakers get a picture of their own; a Xiaomi Mi Box is drawn as a streaming box instead of a TV, and a Yamaha RX-V receiver with no `device_class` (MusicCast) as a receiver instead of a speaker.
 
 ## 1.11.0 - 2026-12-22
 
