@@ -455,6 +455,41 @@ test("the classic header (illustration: false): 40 px icon in a tinted circle, s
   assert.match(newCard({ title: "Music", illustration: false }).shadowRoot.innerHTML, /<div class="name">Music<\/div>/);
 });
 
+test("room_type: the player's area, the chosen room, the living room when nothing tells it", () => {
+  const art = (config, area) => {
+    const hass = makeHass();
+    hass.entities = { ...hass.entities, "media_player.living_room": { entity_id: "media_player.living_room", device_id: "dev_room" } };
+    hass.devices = { ...hass.devices, dev_room: { area_id: "a_room" } };
+    hass.areas = area ? { a_room: { area_id: "a_room", ...area } } : {};
+    return html(newCard({ entity: "media_player.living_room", ...config }, hass)).match(/<svg class="walls"[\s\S]*?<div class="mc-floor"/)[0];
+  };
+  const quiet = art({});
+  assert.equal(art({}, { name: "Zone 3" }), quiet);
+  assert.equal(art({}, { name: "Salon" }), quiet.replace(/$/, ""), "a living room is the same picture");
+  const kitchen = art({}, { name: "Cuisine" });
+  assert.notEqual(kitchen, quiet);
+  assert.equal(art({ room_type: "kitchen" }, { name: "Chambre" }), kitchen);
+  assert.notEqual(art({ room_type: "none" }, { name: "Cuisine" }), kitchen);
+  for (const name of ["Balcon", "Balkon", "Loggia"]) assert.equal(mc.mcRoomType({}, { name }), "loggia", name);
+  // Living spaces only: anywhere else, the living room
+  for (const name of ["Salle de bain", "Bathroom", "Toilettes", "Garage", "Couloir", "Buanderie", "Cave", "Grenier", "Jardin", "Terrasse", "Piscine"]) assert.equal(mc.mcRoomType({}, { name }), null, name);
+  assert.equal(art({ room_type: "bathroom" }), quiet, "not a room of this card");
+});
+
+test("every room has a picture of its own, clean markup, day and night", () => {
+  for (const night of [false, true]) {
+    const drawn = ["none", ...mc.MC_ROOM_TYPES].map((room) => {
+      const svg = mc.bannerScene({ room, night, state: "t", draw: (k) => mc.playerScene(k, { kind: "speaker", family: "", screen: "play", device: '<svg class="pic"></svg>', room }) });
+      assert.doesNotMatch(svg, /undefined|NaN/, room);
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(ids).size, ids.length, room);
+      for (const [, ref] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref), `${room}: ${ref}`);
+      return svg;
+    });
+    assert.equal(new Set(drawn).size, drawn.length);
+  }
+});
+
 test("the illustrated header: a quiet living room, the player's own device, state pill in the icon colour after the title", () => {
   const h = html(newCard());
   assert.match(h, /<div class="banner">/);

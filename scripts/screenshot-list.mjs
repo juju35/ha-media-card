@@ -33,6 +33,12 @@ export const shots = [
   ...pair("card-receiver", { type: "media-card", width: 460, config: { entity: "media_player.home_cinema", collapsed: [] } }),
   ...pair("card-ungroup", { type: "media-card", width: 460, config: { entity: LIVING }, clicks: ['[data-action="ungroup_all"]'] }),
   ...pair("mini-card", { type: "media-mini-card", width: 380, config: { entity: LIVING } }),
+  // The room of the header.
+  ...pair("mini-card-room-kitchen", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "kitchen" } }),
+  ...pair("mini-card-room-nursery", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "nursery" } }),
+  ...pair("mini-card-room-office", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "office" } }),
+  ...pair("mini-card-room-cinema", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "cinema" } }),
+  ...pair("mini-card-room-none", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "none" } }),
   ...pair("mini-card-spotify", { type: "media-mini-card", width: 380, config: { entity: "media_player.spotify" } }),
   ...pair("mini-card-tv", { type: "media-mini-card", width: 380, config: { entity: "media_player.tv" } }),
   ...pair("mini-card-zoom", { type: "media-mini-card", width: 460, config: { entity: LIVING, collapsed: ["source", "queue", "favorites"] }, clicks: [".zoom"] }),

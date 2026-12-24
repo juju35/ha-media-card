@@ -47,7 +47,7 @@ The cards work on top of the integrations you already use, and draw only what ea
 ## Features
 
 - Two cards: a full **Media Card** (`custom:media-card`) and a compact **Media Mini Card** (`custom:media-mini-card`)
-- **Illustrated header** on both cards: a 90 px banner with the player's own drawn device, nearly its height (the model's picture, else a speaker, TV or receiver), in a quiet living room; while it plays, it is lit in the colour of its source and sound waves leave it, a pause sign shows while it is paused; the round icon takes the state's colour (playing, paused in amber, idle or off in grey, unavailable in red); day or night with the Home Assistant theme (`illustration_theme`), or the classic header with `illustration: false`
+- **Illustrated header** on both cards: a 90 px banner with the player's own drawn device, nearly its height (the model's picture, else a speaker, TV or receiver), in the room of its area (`room_type`; a quiet living room by default); while it plays, it is lit in the colour of its source and sound waves leave it, a pause sign shows while it is paused; the round icon takes the state's colour (playing, paused in amber, idle or off in grey, unavailable in red); day or night with the Home Assistant theme (`illustration_theme`), or the classic header with `illustration: false`
 - Artwork with a **blurred artwork background** behind the whole card (`show_background`), title, artist, album, and "Track 3 of 12" when the player tells its queue position (Sonos)
 - **Progress** bar with elapsed and total time, moving every second while playing; click it to seek, or focus it and use the arrow keys (10 s), Home and End
 - **Controls**: power, shuffle, previous, play / pause (or stop), next, stop (a button of its own for a player that can both pause and stop, while it plays or is paused; left out on a card narrower than 380 px, so the controls stay on one row), repeat (off → all → one), each one only when the player supports it
@@ -231,8 +231,9 @@ language: fr
 | `show_remote` | both | `false` | Apple TV, Philips TV and Android / Google TV (Android TV Remote): a remote section (direction pad, select, menu, home, play / pause) sent to the device's `remote` entity; on the mini card, a remote button in the compact view opens it in a popup (and the detailed view keeps the section) |
 | `hide_idle_sessions` | both | `true` | Jellyfin: leave the sessions with nothing playing out of `players` (named in the line at the bottom) and of the rooms |
 | `title` | both | Player name | Card title |
-| `illustration` | both | `true` | Illustrated header: the player's drawn device, large, in a quiet living room, the title on its wall and the state in the icon's colour and the subtitle; `false` keeps the classic header (icon, title, state chip) |
+| `illustration` | both | `true` | Illustrated header: the player's drawn device, large, in its room, the title on its wall and the state in the icon's colour and the subtitle; `false` keeps the classic header (icon, title, state chip) |
 | `illustration_theme` | both | `auto` | Day or night picture of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` forces one |
+| `room_type` | both | `auto` | The room of the illustrated header (wall, floor, furniture): `living`, `bedroom`, `kids`, `kitchen`, `dining`, `office`, `loggia`, `nursery`, `teen`, `guest`, `cinema`, `games`, `veranda`, or `none` for a neutral room. `auto`: from the name or the icon of the player's area, a living room when they tell nothing or the area is not a living space (a bathroom, a garage, a garden…) |
 | `picture` | both | `auto` | Drawn picture (and header icon) of the card's player: `auto` (from its model, else its `device_class`), `speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, `echo`, `echo_studio`, `echo_dot`, `echo_dot_puck`, `echo_pop`, `echo_show`, `echo_show_small`, `homepod` or `homepod_mini` (see [Drawn pictures](#drawn-pictures)). The other rooms keep their own; with several `players`, use `pictures`. While the player is grouped, the header keeps the group icon |
 | `pictures` | both | — | The same by player, for `players` and rooms: a map of `media_player` entities to a `picture` value; it wins over `picture`. YAML only (the visual editor keeps it) |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
@@ -535,6 +536,16 @@ The detail button (top right) shows the full card's content; a click outside the
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-zoom.png" alt="mini card zoomed in" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-zoom-dark.png" alt="mini card zoomed in dark" width="400"> |
+
+The room of the player (`room_type`, from its area by default):
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-kitchen.png" alt="Kitchen" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-kitchen-dark.png" alt="Kitchen, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-nursery.png" alt="Baby's room" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-nursery-dark.png" alt="Baby's room, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-office.png" alt="Office" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-office-dark.png" alt="Office, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-cinema.png" alt="Home cinema" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-cinema-dark.png" alt="Home cinema, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-none.png" alt="Neutral room" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-room-none-dark.png" alt="Neutral room, dark" width="380"> |
 
 ### Narrow widths
 

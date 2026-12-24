@@ -28,9 +28,13 @@ const placedDevice = (svg, kind, family) => {
     .replace(/<svg class="pic"/, `<svg class="mc-dev" x="${(DEVICE_X - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}"`);
 };
 
-// The header: the player's own device, large, on a low shelf of a quiet living room. `screen`: "play" (its light, and sound
+// How far the furniture of a room moves, when it is not as the others.
+const ROOM_SHIFT = { none: -12 };
+const roomDecor = (k, room) => decorSvg(k, room ?? "living", ROOM_SHIFT[room] ?? 0, k(0.3, 0.34), null);
+
+// The header: the player's own device, large, on a low shelf of its room (`room`, else a quiet living room). `screen`: "play" (its light, and sound
 // waves unless it is a screen), "pause" (a pause sign), "lit" or "off"; `device`: its picture.
-export const playerScene = (k, { kind, family, screen, device }) => {
+export const playerScene = (k, { kind, family, screen, device, room = null }) => {
   const [, , floor, half] = devicePlace(kind, family);
   const tv = !family && kind === "tv";
   const records = seq(9).map((i) => rectSvg(254 + i * 4.2, 76, 3, 4, ["#e5484d", "#2f80ed", "#f5a623", "#43a047", "#7f77dd"][i % 5], 0.3)).join("");
@@ -44,5 +48,5 @@ export const playerScene = (k, { kind, family, screen, device }) => {
   const waves = screen === "play" && !tv ? (floor ? [0, 1] : [0, 1, 2]).map(wave).join("") : "";
   const pause = screen === "pause" ? dotSvg(DEVICE_X + half, 18, 11, "#f59e0b", 'stroke="#fff" stroke-width="2"') +
     rectSvg(DEVICE_X + half - 4.6, 13, 3.2, 10, "#fff", 1) + rectSvg(DEVICE_X + half + 1.4, 13, 3.2, 10, "#fff", 1) : "";
-  return decorSvg(k, "living", -4) + plantSvg(k, 440) + (floor ? "" : shelf) + light + waves + shadowSvg(DEVICE_X, half, k) + placedDevice(device, kind, family) + pause;
+  return roomDecor(k, room) + (room === "none" ? plantSvg(k, 440) : "") + (floor ? "" : shelf) + light + waves + shadowSvg(DEVICE_X, half, k) + placedDevice(device, kind, family) + pause;
 };

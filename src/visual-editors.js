@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Visual editors (ha-form)
 // ---------------------------------------------------------------------------
+import { MC_ROOM_TYPES } from "./scene-rooms.js";
 import { DEFAULT_COLLAPSED, SECTIONS } from "./core.js";
 import { PICTURE_NAMES, lang, listedPlayers, t } from "./helpers.js";
 import { MediaCard, OVERFLOWS } from "./cards.js";
@@ -30,7 +31,7 @@ export const LANGUAGES = [
   ["el", "Ελληνικά"],
 ];
 
-export const HELPERS = { zoom: "zoom_helper", players: "players_helper", title_lines: "title_lines_helper", picture: "picture_helper" };
+export const HELPERS = { zoom: "zoom_helper", players: "players_helper", title_lines: "title_lines_helper", picture: "picture_helper", room_type: "room_type_helper" };
 
 // Names of the pictures drawn for a product line; the generic ones are translated (`picture_<name>`).
 export const PICTURE_LABELS = {
@@ -163,12 +164,13 @@ export class MediaCardEditor extends MediaEditorBase {
   }
 
   static get defaults() {
-    return { collapsed: DEFAULT_COLLAPSED, illustration_theme: "auto", picture: "auto", title_overflow: "ellipsis", title_lines: 2 };
+    return { collapsed: DEFAULT_COLLAPSED, illustration_theme: "auto", room_type: "auto", picture: "auto", title_overflow: "ellipsis", title_lines: 2 };
   }
 
   static extraFields(tr) {
     return [
       { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((v) => ({ value: v, label: tr(`theme_${v}`) })) } } },
+      { name: "room_type", selector: { select: { mode: "dropdown", options: ["auto", "none", ...MC_ROOM_TYPES].map((v) => ({ value: v, label: tr(`room_${v}`) })) } } },
       { name: "picture", selector: { select: { mode: "dropdown", options: ["auto", ...PICTURE_NAMES].map((v) => ({ value: v, label: PICTURE_LABELS[v] || tr(`picture_${v}`) })) } } },
       { name: "title_overflow", selector: { select: { mode: "dropdown", options: OVERFLOWS.map((v) => ({ value: v, label: tr(`overflow_${v}`) })) } } },
       { name: "title_lines", selector: { number: { min: 0, max: 6, mode: "box" } } },
