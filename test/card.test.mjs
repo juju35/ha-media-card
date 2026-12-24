@@ -471,6 +471,9 @@ test("room_type: the player's area, the chosen room, the living room when nothin
   assert.equal(art({ room_type: "kitchen" }, { name: "Chambre" }), kitchen);
   assert.notEqual(art({ room_type: "none" }, { name: "Cuisine" }), kitchen);
   for (const name of ["Balcon", "Balkon", "Loggia"]) assert.equal(mc.mcRoomType({}, { name }), "loggia", name);
+  // Living spaces only: anywhere else, the living room
+  for (const name of ["Salle de bain", "Bathroom", "Toilettes", "Garage", "Couloir", "Buanderie", "Cave", "Grenier", "Jardin", "Terrasse", "Piscine"]) assert.equal(mc.mcRoomType({}, { name }), null, name);
+  assert.equal(art({ room_type: "bathroom" }), quiet, "not a room of this card");
 });
 
 test("every room has a picture of its own, clean markup, day and night", () => {

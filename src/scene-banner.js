@@ -11,29 +11,16 @@ const PLACES = {
   dining: ["peach", "parquet"],
   bedroom: ["lilac", "parquet"],
   kids: ["peach", "parquet"],
-  bathroom: ["aqua", "tiles"],
-  toilets: ["mint", "tiles"],
-  hallway: ["hall", "parquet"],
-  entry: ["warm", "tiles"],
   office: ["ice", "parquet"],
-  laundry: ["cool", "tiles"],
   loggia: ["deck", "deck"],
-  garage: ["ice", "concrete"],
   nursery: ["mint", "parquet"],
   teen: ["ice", "parquet"],
   guest: ["warm", "parquet"],
   cinema: ["lilac", "parquet"],
-  gym: ["aqua", "concrete"],
   games: ["peach", "parquet"],
-  workshop: ["hall", "concrete"],
-  cellar: ["stone", "concrete"],
-  attic: ["attic", "parquet"],
   veranda: ["deck", "tiles"],
-  terrace: ["deck", "deck"],
-  garden: ["deck", "lawn"],
-  pool: ["deck", "concrete"],
 };
-const FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck", lawn: "sky" };
+const FLOORS = { parquet: "warm", tiles: "cool", deck: "deck" };
 
 // A picture is drawn once for each state it is shown in: the cards are redrawn at every state change of the house.
 const drawn = new Map();

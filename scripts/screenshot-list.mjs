@@ -36,8 +36,8 @@ export const shots = [
   // The room of the header.
   ...pair("mini-card-room-kitchen", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "kitchen" } }),
   ...pair("mini-card-room-nursery", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "nursery" } }),
-  ...pair("mini-card-room-bathroom", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "bathroom" } }),
-  ...pair("mini-card-room-terrace", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "terrace" } }),
+  ...pair("mini-card-room-office", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "office" } }),
+  ...pair("mini-card-room-cinema", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "cinema" } }),
   ...pair("mini-card-room-none", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "none" } }),
   ...pair("mini-card-spotify", { type: "media-mini-card", width: 380, config: { entity: "media_player.spotify" } }),
   ...pair("mini-card-tv", { type: "media-mini-card", width: 380, config: { entity: "media_player.tv" } }),

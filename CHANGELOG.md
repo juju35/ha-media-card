@@ -6,8 +6,9 @@
 
 - The player stands in **its room**: the header shows the wall, the floor and the furniture of the player's area, guessed from
   its name or icon, by day and by night. It was a living room whatever the area.
-- `room_type` (both cards, also in the visual editor) picks one of twenty-six rooms, the terrace, the garden and the pool
-  included, or `none` for a neutral one. A player with no area, or one whose name tells nothing, keeps the living room.
+- `room_type` (both cards, also in the visual editor) picks one of thirteen living spaces — living room, bedrooms, kitchen, dining room, office,
+  home cinema, games room, conservatory, loggia — or `none` for a neutral one. Anywhere else (a bathroom, a garage, a
+  garden), and without an area, the header keeps the living room.
 
 ## 1.12.0 - 2026-12-24
 

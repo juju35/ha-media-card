@@ -29,7 +29,7 @@ const placedDevice = (svg, kind, family) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others.
-const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -6, loggia: 0, veranda: 0, terrace: 0, garden: 0, pool: 0 };
+const ROOM_SHIFT = { none: -12, dining: 2, loggia: 0, veranda: 0 };
 const roomDecor = (k, room) => (room && room !== "living" ? decorSvg(k, room, ROOM_SHIFT[room] ?? -4, k(0.42, 0.46), null) : decorSvg(k, "living", -4));
 
 // The header: the player's own device, large, on a low shelf of its room (`room`, else a quiet living room). `screen`: "play" (its light, and sound
