@@ -9,6 +9,7 @@
 - `room_type` (both cards, also in the visual editor) picks one of thirteen living spaces — living room, bedrooms, kitchen, dining room, office,
   home cinema, games room, conservatory, loggia — or `none` for a neutral one. Anywhere else (a bathroom, a garage, a
   garden), and without an area, the header keeps the living room.
+- **The same rooms everywhere**: the furniture is the one of the banners of ha-dashboard-header, so that a room looks the same in every ha-* card: the purple sofa, the billiard table, the whole loggia with its two armchairs…
 
 ## 1.12.0 - 2026-12-24
 

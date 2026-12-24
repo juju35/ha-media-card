@@ -29,8 +29,8 @@ const placedDevice = (svg, kind, family) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others.
-const ROOM_SHIFT = { none: -12, dining: 2, loggia: 0, veranda: 0 };
-const roomDecor = (k, room) => (room && room !== "living" ? decorSvg(k, room, ROOM_SHIFT[room] ?? -4, k(0.42, 0.46), null) : decorSvg(k, "living", -4));
+const ROOM_SHIFT = { none: -12 };
+const roomDecor = (k, room) => decorSvg(k, room ?? "living", ROOM_SHIFT[room] ?? 0, k(0.3, 0.34), null);
 
 // The header: the player's own device, large, on a low shelf of its room (`room`, else a quiet living room). `screen`: "play" (its light, and sound
 // waves unless it is a screen), "pause" (a pause sign), "lit" or "off"; `device`: its picture.
@@ -48,5 +48,5 @@ export const playerScene = (k, { kind, family, screen, device, room = null }) =>
   const waves = screen === "play" && !tv ? (floor ? [0, 1] : [0, 1, 2]).map(wave).join("") : "";
   const pause = screen === "pause" ? dotSvg(DEVICE_X + half, 18, 11, "#f59e0b", 'stroke="#fff" stroke-width="2"') +
     rectSvg(DEVICE_X + half - 4.6, 13, 3.2, 10, "#fff", 1) + rectSvg(DEVICE_X + half + 1.4, 13, 3.2, 10, "#fff", 1) : "";
-  return roomDecor(k, room) + plantSvg(k, 440) + (floor ? "" : shelf) + light + waves + shadowSvg(DEVICE_X, half, k) + placedDevice(device, kind, family) + pause;
+  return roomDecor(k, room) + (room === "none" ? plantSvg(k, 440) : "") + (floor ? "" : shelf) + light + waves + shadowSvg(DEVICE_X, half, k) + placedDevice(device, kind, family) + pause;
 };

@@ -6,7 +6,7 @@ import { WALLS, countIds, floorSvg, scenePalette, wallSvg } from "./scene-kit.js
 // The wall and the floor of each room; the living room is the picture without a room too.
 const PLACES = {
   none: ["warm", "parquet"],
-  living: ["main", "parquet"],
+  living: ["warm", "parquet"],
   kitchen: ["cool", "tiles"],
   dining: ["peach", "parquet"],
   bedroom: ["lilac", "parquet"],
