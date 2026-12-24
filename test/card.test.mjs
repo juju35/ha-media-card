@@ -455,13 +455,16 @@ test("the classic header (illustration: false): 40 px icon in a tinted circle, s
   assert.match(newCard({ title: "Music", illustration: false }).shadowRoot.innerHTML, /<div class="name">Music<\/div>/);
 });
 
-test("the illustrated header: media room, the player's own device, state pill in the icon colour after the title", () => {
+test("the illustrated header: a quiet living room, the player's own device, state pill in the icon colour after the title", () => {
   const h = html(newCard());
   assert.match(h, /<div class="banner">/);
-  assert.match(h, /<svg class="mc-scene" viewBox="200 0 230 80"/);
+  assert.match(h, /<svg class="walls"[\s\S]*<div class="scene"/);
   assert.match(h, /<div class="mc-floor"/, "the 10 px ground strip");
-  assert.match(h, /<svg class="mc-dev" x="[\d.]+" y="[\d.]+" width="[\d.]+" height="\d+"/, "the device picture, placed big in the scene");
-  assert.match(h, /class="meter m0"/, "the TV's equalizer moves while playing");
+  assert.match(h, /<svg class="mc-dev" x="[\d.]+" y="-?[\d.]+" width="[\d.]+" height="\d+"/, "the device picture, placed big in the scene");
+  assert.match(h, /class="mc-wave w0"/, "sound waves while playing");
+  const paused = html(newCard({}, makeHass(withState(LIVING, { state: "paused" }))));
+  assert.doesNotMatch(paused, /class="mc-wave/);
+  assert.match(paused, /fill="#f59e0b" stroke="#fff"/, "a pause sign");
   assert.match(h, /<div class="type-icon active clickable" role="button" tabindex="0" data-entity="media_player\.living_room"/);
   assert.match(h, /<div class="trow"><div class="name">[^<]+<\/div><span class="chip bst active clickable" role="button" tabindex="0" data-entity="media_player\.living_room" title="Playing" aria-label="Playing"><span class="dot"><\/span><span class="chip-text">Playing<\/span><\/span><\/div>/);
   assert.match(h, /<div class="sub" title="[^"]+">With [^<]+<\/div>/, "the state is in the pill, not repeated in the subtitle");
@@ -482,15 +485,14 @@ test("the illustrated header: media room, the player's own device, state pill in
   assert.match(html(newCard({ illustration_theme: "day" }, makeHass(sun("above_horizon"), { themes: { darkMode: true } }))), /<div class="banner">/);
 });
 
-test("the illustrated header: unique picture ids per card, on the mini card too", () => {
+test("the illustrated header: the picture's ids kept apart from the card's other pictures, on the mini card too", () => {
   const a = html(newCard({ entity: "media_player.bathroom" }));
-  const b = html(newCard({ entity: "media_player.bathroom" }));
   const ids = (h) => [...h.matchAll(/<svg class="mc-dev"[\s\S]*?id="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(ids(a).length && ids(b).length);
-  assert.notEqual(ids(a)[0], ids(b)[0]);
+  assert.ok(ids(a).length);
+  assert.ok(ids(a).every((id) => id.startsWith("mcb-") && a.split(`id="${id}"`).length === 2));
   const mini = html(newCard({}, makeHass(), mc.MediaMiniCard));
   assert.match(mini, /<div class="banner[^"]*">/);
-  assert.match(mini, /--mc-scene-w: min\(200px, 36%\)/);
+  assert.match(mini, /--mc-scene-w: 164px/);
 });
 
 test("the card speaks the language of Home Assistant or of its option", () => {

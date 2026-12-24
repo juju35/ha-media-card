@@ -1,12 +1,13 @@
 // ---------------------------------------------------------------------------
 // Cards
 // ---------------------------------------------------------------------------
+import { playerScene } from "./scene-player.js";
+import { bannerScene, fitScene } from "./scene-banner.js";
 import { CONFIRM_GUARD_MS, DEFAULT_COLLAPSED, F, ICONS, PENDING_MS, PLATFORMS } from "./core.js";
-import { ALEXA_STYLE, DEVICE_PICTURES, FINISH, PHILIPS_STYLE, PICTURES, REMOTE_POPUP_STYLE, REMOTE_STYLE, SCENE_STYLE, accentStyle, alexaExtras, artOf, cssUrl, deviceOf, duration, esc, familyOf, favoritesOf, favoritesSensor, findPlayer, fitScene, fmtTime, groupOf, has, iconClass, isActive, isAlexaGroup, isAppleTv, isJellyfin, isMusicAssistant, isNight, isOff, isPlaying, isStacked, kindFor, lang, listedPlayers, memberState, nameOf, offline, philipsExtras, platformOf, position, remoteCommand, remoteOf, roomIds, sameDeps, sceneDevice, sceneSvg, stackedPlayers, statusClass, svgIcon, t, textWidth, volPct } from "./helpers.js";
+import { ALEXA_STYLE, DEVICE_PICTURES, FINISH, PHILIPS_STYLE, PICTURES, REMOTE_POPUP_STYLE, REMOTE_STYLE, SCENE_STYLE, accentStyle, alexaExtras, artOf, cssUrl, deviceOf, duration, esc, familyOf, favoritesOf, favoritesSensor, findPlayer, fmtTime, groupOf, has, iconClass, isActive, isAlexaGroup, isAppleTv, isJellyfin, isMusicAssistant, isNight, isOff, isPlaying, isStacked, kindFor, lang, listedPlayers, memberState, nameOf, offline, philipsExtras, platformOf, position, remoteCommand, remoteOf, roomIds, sameDeps, stackedPlayers, statusClass, svgIcon, t, textWidth, volPct } from "./helpers.js";
 import { ANIM_STYLE, BASE_STYLE, DIALOG_STYLE, FOCUS_SELECTOR, FULL_STYLE, LIST_STYLE, MINI_STYLE, PLAYER_ACTIONS, REPEAT_NEXT, STACK_STYLE, focusKey, morph, watchOutside } from "./styles.js";
 import { STRINGS } from "./i18n/strings.js";
 
-export let mediaUid = 0;
 export const OVERFLOWS = ["ellipsis", "wrap", "scroll"];
 
 export class MediaBase extends HTMLElement {
@@ -15,7 +16,6 @@ export class MediaBase extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._html = "";
     // Keeps the ids of the banner's pictures apart from those of the body (the same device drawn twice).
-    this._uid = ++mediaUid;
     const root = this.shadowRoot;
     root.addEventListener("click", (ev) => this._onClick(ev));
     root.addEventListener("keydown", (ev) => this._onKeyDown(ev));
@@ -643,7 +643,7 @@ export class MediaBase extends HTMLElement {
       </div>`;
   }
 
-  // The banner: the media room with the player's device in front, the title on its wall (`text`).
+  // The banner: the player's device in a quiet living room, the title on its wall (`text`).
   _banner(id, s, text) {
     const st = s?.state;
     const kind = s ? kindFor(this._hass, this._config, id, s) : "speaker";
@@ -651,15 +651,15 @@ export class MediaBase extends HTMLElement {
     const on = st === "playing" || (st === "on" && kind !== "speaker");
     const draw = DEVICE_PICTURES[family] || PICTURES[kind];
     const screen = st === "playing" || st === "buffering" ? "play" : st === "paused" ? "pause" : st === "on" || st === "idle" ? "lit" : "off";
-    const device = sceneDevice(draw(on, FINISH.dark), kind, family, this._uid);
     const night = isNight(this._hass, this._config);
-    return `<div class="banner${night ? " night" : ""}">${sceneSvg({ device, tv: !(!family && kind === "tv"), screen, night })}<div class="htext">${text}</div>${this._zoomButton()}</div>`;
+    const scene = bannerScene({ night, state: { kind, family, screen, on }, draw: (k) => playerScene(k, { kind, family, screen, device: draw(on, FINISH.dark) }) });
+    return `<div class="banner${night ? " night" : ""}">${scene}<div class="mc-floor" aria-hidden="true"></div><div class="htext">${text}</div>${this._zoomButton()}</div>`;
   }
 
   // The banner's styles, only when it is shown (the mini card leaves more of its width to the title).
   _sceneStyle(mini = false) {
     if (this._config.illustration === false) return "";
-    return mini ? `${SCENE_STYLE} .banner { --mc-scene-w: min(200px, 36%); }` : SCENE_STYLE;
+    return mini ? `${SCENE_STYLE} .banner { --mc-scene-w: 164px; }` : SCENE_STYLE;
   }
 
   // Round icon of the banner, tinted by the state; a click opens the player's more-info (`id`).

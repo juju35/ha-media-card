@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.12.0 - 2026-12-24
+
+### Features
+
+- The header puts the player first: its own drawn device, about a third larger, in a quiet living room. It shared the header
+  with a TV console, a television and framed prints.
+- While it plays, sound waves leave the device, lit in the colour of the source (Spotify green…); a pause sign shows while
+  it is paused.
+
+### Fixes
+
+- The picture fades where the text begins, so that a long title or status stays readable over it.
 
 ### Features
 - **Device picture**: a `picture` option picks the drawn device of the card's player (`speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, an Echo or a HomePod), whatever its model and `device_class`; it is in both visual editors. `pictures` sets it by entity, for several players and rooms (YAML only) (#57).
