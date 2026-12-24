@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+import { SCENE_STYLES } from "./scene-banner.js";
 import { F } from "./core.js";
 import { STRINGS } from "./i18n/strings.js";
 
@@ -633,12 +634,9 @@ export const pictureFamily = (model, manufacturer, platform = "") => {
 // ---------------------------------------------------------------------------
 // The illustrated header ("banner"): a media room drawn at the right of a 90 px banner (the title on the wall at
 // its left), over a 10 px parquet strip edge to edge. The device in front is the card's own picture of the player
-// (DEVICE_PICTURES by model family, else the generic speaker, TV or receiver), drawn big: standing on the floor
-// (a tall speaker) or on the TV console. Beside it, a TV on the console shows an equalizer while playing (none when
-// the device is itself a TV: it stands there, bigger, with a small speaker). Night with the dark theme (a light
-// theme keeps the day picture after sunset); `illustration_theme: day | night` forces one, `illustration: false` keeps the classic header.
-// Scene picture 230 × 80 (x 200 to 430), anchored bottom right, fading in after the text; on a narrow card its left (the
-// decor) fades out, never the device.
+// (DEVICE_PICTURES by model family, else the generic speaker, TV or receiver), large, in a quiet living room: see
+// scene-player.js. Night with the dark theme (a light theme keeps the day picture after sunset); `illustration_theme: day | night`
+// forces one, `illustration: false` keeps the classic header.
 // ---------------------------------------------------------------------------
 
 // Night picture: forced by illustration_theme, else Home Assistant's dark theme alone (a light theme keeps the day picture after sunset).
@@ -667,102 +665,6 @@ export const iconClass = (state) => {
   }
 };
 
-// Where and how big the device stands in the scene: [height of its 140 × 120 picture, y of its feet in the
-// picture, on the floor (true) or on the console, x of its middle]. Sized so that each one reads big in the room.
-export const SCENE_FLOOR = 80;
-export const SCENE_CONSOLE = 60;
-export const devicePlace = (kind, family) => {
-  if (!family && kind === "speaker") return [76, 114, true, 389];
-  if (!family && kind === "receiver") return [70, 96, false, 388];
-  if (!family && kind === "tv") return [70, 112, false, 338];
-  return [64, 112, false, 388];
-};
-
-// The device's picture placed in the scene, its gradient ids made unique to this card (`uid`), with no box behind.
-export const sceneDevice = (svg, kind, family, uid) => {
-  const [h, feet, floor, x] = devicePlace(kind, family);
-  const k = h / 120;
-  const w = 140 * k;
-  const y = (floor ? SCENE_FLOOR : SCENE_CONSOLE) - feet * k;
-  return svg
-    .replace(/id="mc-/g, `id="mc${uid}-`)
-    .replace(/url\(#mc-/g, `url(#mc${uid}-`)
-    .replace(/<svg class="pic"/, `<svg class="mc-dev" x="${(x - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}"`);
-};
-
-// The room: two framed prints, a plant, the TV console with its records and, beside the device, a TV (its screen: off,
-// lit, or an equalizer that moves while playing and rests under a pause sign while paused) or, when the device is a TV, a
-// small speaker.
-export const sceneSvg = ({ device, tv, screen, night }) => {
-  const k = (day, dark) => (night ? dark : day);
-  const records = Array.from({ length: 16 }, (_, i) => {
-    const color = ["#e2574c", "#2fae9a", "#8f6bd0", "#6bb04f", "#f2b03d", "#4f86c6"][i % 6];
-    return `<rect x="${(271.5 + i * 4.2).toFixed(1)}" y="${67 + (i % 3)}" width="3.3" height="${10 - (i % 3)}" fill="${color}" rx=".3"/>`;
-  }).join("");
-  const rest = screen === "pause";
-  const bars = [9, 17, 24, 15, 27, 20, 12, 23, 16, 26, 10]
-    .map((h, i) => {
-      const high = rest ? h * 0.35 : h;
-      return `<rect class="${screen === "play" ? `meter m${i % 4}` : ""}" x="${282.5 + i * 5.5}" y="${(48 - high).toFixed(2)}" width="3.5" height="${high.toFixed(2)}" rx="1" fill="${rest ? "#7d93ab" : i % 2 ? "#7ad3ff" : "#58c1ff"}"/>`;
-    })
-    .join("");
-  const screens = {
-    play: `<g class="mc-bars">${bars}</g>`,
-    pause: `<g class="mc-bars glow">${bars}</g><path d="M308.5 21v14M315.5 21v14" stroke="#fff" stroke-width="4"/>`,
-    lit: '<path d="M279 15h30l-16 36h-14Z" fill="#fff" opacity=".07"/>',
-    off: '<path d="M279 15h30l-16 36h-14Z" fill="#fff" opacity=".05"/><circle cx="342" cy="52.5" r=".9" fill="#e5383b"/>',
-  };
-  const beside = tv
-    ? `<rect x="276" y="12" width="72" height="42" fill="#161c25" rx="2.5"/>
-       <rect class="mc-screen" x="279" y="15" width="66" height="36" fill="${screen === "off" ? "#13181f" : "#1d344f"}" rx="1"/>
-       ${screens[screen]}
-       <rect x="306" y="54" width="12" height="4" fill="#2c3642"/>
-       <rect x="298" y="57.5" width="28" height="2.5" fill="#2c3642" rx="1"/>`
-    : `<rect x="405" y="30" width="16" height="30" fill="#353e4a" rx="4"/>
-       <circle cx="413" cy="37.8" r="2.72" fill="#6b7786"/>
-       <circle cx="413" cy="37.8" r="1.28" fill="#14191f"/>
-       <circle cx="413" cy="49.5" r="5.44" fill="#6b7786"/>
-       <circle cx="413" cy="49.5" r="4.16" fill="#2c3642"/>
-       <circle cx="413" cy="49.5" r="1.6" fill="#8b98a8"/>`;
-  return `<svg class="mc-scene" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <rect x="228" y="12" width="17" height="17" fill="#ff7a5c" rx="1"/>
-    <circle cx="236.5" cy="20.5" r="5" fill="#fff" opacity=".9"/>
-    <circle cx="236.5" cy="20.5" r="1.6" fill="#ff7a5c"/>
-    <rect x="247" y="18" width="17" height="17" fill="#2fae9a" rx="1"/>
-    <path d="M249 33l6 -9l4 5l3 -4l2 8Z" fill="#fff" opacity=".85"/>
-    <g transform="translate(240 80) scale(0.95)"><path d="M0 -10Q-9 -16 -10 -27Q-1 -22 0 -10M0 -10Q9 -15 11 -25Q2 -21 0 -10M0 -10Q-3 -22 1 -33Q5 -22 0 -10M0 -10Q-10 -10 -14 -17Q-5 -18 0 -10M0 -10Q9 -9 14 -15Q6 -17 0 -10" fill="${k("#4aa564", "#2f7a4e")}"/><path d="M0 -10Q-5 -18 -9 -25M0 -10Q5 -17 10 -24M0 -10Q0 -22 1 -31" stroke="${k("#2f8048", "#235e3b")}" stroke-width=".8" fill="none"/><path d="M-7 -11H7L5 0H-5Z" fill="${k("#d0744a", "#8a4a2c")}"/><rect x="-8" y="-13" width="16" height="3.2" rx="1" fill="${k("#e08a5e", "#9b5635")}"/></g>
-    <rect x="262" y="60" width="164" height="4" fill="${k("#c99a68", "#7a5a40")}" rx="1"/>
-    <rect x="266" y="64" width="156" height="14" fill="${k("#995e31", "#503421")}"/>
-    <rect x="270" y="66" width="70" height="11" fill="${k("#5a3519", "#24160d")}" rx="0.6"/>
-    ${records}
-    <rect x="344" y="66" width="36" height="11" fill="${k("#b97a48", "#6b4730")}" rx="0.6"/>
-    <rect x="383" y="66" width="36" height="11" fill="${k("#b97a48", "#6b4730")}" rx="0.6"/>
-    <circle cx="362" cy="71.5" r="1.2" fill="#ffe0b0"/>
-    <circle cx="401" cy="71.5" r="1.2" fill="#ffe0b0"/>
-    <path d="M274 78v2M414 78v2" stroke="${k("#6b4022", "#33200f")}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    ${beside}
-    ${device}
-  </svg><div class="mc-floor" aria-hidden="true"></div>`;
-};
-
-
-// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
-// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
-export const fitScene = (root, text, limit) => {
-  const banner = root?.querySelector?.(".banner");
-  const box = banner?.querySelector?.(".mc-scene")?.getBoundingClientRect?.();
-  if (!box?.width || !banner.style?.setProperty) return;
-  let end = 0;
-  for (const n of banner.querySelectorAll(text)) {
-    const range = document.createRange();
-    range.selectNodeContents(n);
-    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
-  }
-  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
-  banner.style.setProperty("--sf0", `${from}px`);
-  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
-};
-
 // The width of an element's whole text in its own font, in fractional pixels (scrollWidth is rounded).
 export let textCtx;
 export const textWidth = (el) => {
@@ -775,18 +677,17 @@ export const textWidth = (el) => {
 };
 
 export const SCENE_STYLE = `
-  .banner { position: relative; overflow: hidden; height: 90px; --mc-scene-w: min(200px, 40%); color: #2b2622;
-            background: linear-gradient(#fff, #fff) 0 calc(100% - 10px) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px), linear-gradient(#e6f5f7, #bfe0e7); }
-  .banner.night { color: #fff; background: linear-gradient(#3b4a57, #3b4a57) 0 calc(100% - 10px) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 8px, transparent 8px 16px), linear-gradient(#1d3038, #2a444e); }
-  /* --mc-scene-w is the width the text leaves the room, which fades in after it; --mc-k its scale. */
-  .mc-scene { position: absolute; right: var(--mc-btn, 0px); bottom: 10px; width: calc(230px * var(--mc-k, 1)); height: calc(80px * var(--mc-k, 1)); overflow: hidden;
-              -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+  /* --mc-scene-w is the width the text leaves the picture, --sk the picture's scale. */
+  .banner { position: relative; overflow: hidden; height: 90px; --mc-scene-w: 176px; color: #2b2622; background: #deeff7; }
+  .banner.night { color: #fff; background: #1b2a36; }${SCENE_STYLES}
   .mc-dev { overflow: visible; }
-  /* The parquet: a 10 px strip under the whole banner, edge to edge. */
-  .mc-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(#b98a5c, #b98a5c) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #dcb077 0 40px, #c79a5f 40px 41px); }
-  .night .mc-floor { background: linear-gradient(#6b5335, #6b5335) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #5b4630 0 40px, #4a3825 40px 41px); }
+  /* The parquet takes the last 10 px. */
+  .mc-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; }
+  .mc-wave { animation: mc-wave 1.8s ease-out infinite; } .mc-wave.w1 { animation-delay: .25s; } .mc-wave.w2 { animation-delay: .5s; }
+  @keyframes mc-wave { 0%, 100% { opacity: .15; } 35% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .mc-wave { animation: none; opacity: .7; } }
   /* The title and subtitle on the wall at the left; the round icon tinted by the player's state. */
-  .htext { position: absolute; left: 12px; top: 0; bottom: 10px; right: calc(var(--mc-scene-w) + var(--mc-btn, 0px) + 4px); display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .htext { position: absolute; left: 12px; top: 0; bottom: 10px; right: calc(var(--mc-scene-w) * var(--sk, 1) + 4px); display: flex; align-items: center; gap: 10px; min-width: 0; }
   .htext .titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .banner .type-icon { background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px rgba(43,38,34,.12); }
   .banner.night .type-icon { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
@@ -810,7 +711,6 @@ export const SCENE_STYLE = `
   .htext .titles.dot-only .chip.bst { padding: 4px; } .htext .titles.dot-only .chip.bst .chip-text { display: none; }
   @container (max-width: 200px) { .banner .chip.bst { padding: 4px; } .banner .chip.bst .chip-text { display: none; } }
   /* The detail button: a 24 px frosted round in the banner's top-right corner; the room moves left of it. */
-  .banner:has(> .zoom) { --mc-btn: 30px; --sf2: 12px; }
   .banner > .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; width: 24px; height: 24px; margin: 0; color: #33506b;
                     background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
   .banner > .zoom:hover { background: rgba(255,255,255,.75); color: #33506b; }
@@ -818,7 +718,8 @@ export const SCENE_STYLE = `
   .banner.night > .zoom:hover { background: rgba(255,255,255,.22); color: #fff; }
   .banner .zoom.back { position: static; flex: none; margin: 0 -4px 0 -4px; }
   /* Narrow card: the decor gives way to the title (the device stays whole), then the sky alone stays. */
-  @container (max-width: 340px) { .banner { --mc-k: .75; } }
-  @container (max-width: 300px) { .banner { --mc-scene-w: 36%; } }
-  @container (max-width: 220px) { .mc-scene { display: none; } .htext { right: calc(var(--mc-btn, 0px) + 8px); } }
+  @container (max-width: 420px) { .banner { --sk: .84; } }
+  @container (max-width: 340px) { .banner { --sk: .7; } }
+  @container (max-width: 300px) { .banner { --sk: .62; --mc-scene-w: 160px; } }
+  @container (max-width: 220px) { .scene { display: none; } .htext { right: 8px; } .banner:has(> .zoom) .htext { right: 38px; } }
 `;
