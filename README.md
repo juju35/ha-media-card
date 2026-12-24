@@ -23,7 +23,9 @@
   <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/alexa_media.png" alt="Alexa Media Player" width="64">&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/philips_js.png" alt="Philips TV" width="64">&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/bluesound.png" alt="Bluesound" width="64">&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/heos.png" alt="HEOS" width="64">
+  <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/heos.png" alt="HEOS" width="64">&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/androidtv.png" alt="Android TV" width="64">&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/yamaha_musiccast.png" alt="Yamaha MusicCast" width="64">
 </p>
 
 Lovelace cards for Home Assistant media players and multiroom speakers — **Sonos**, **Music Assistant**, **Squeezebox**, **Google Cast**, **AirPlay**, **Spotify** and any other `media_player` entity: artwork over a blurred background, title and artist, progress, controls, volume per room, speaker groups (join / unjoin), source and sound mode, the Music Assistant queue and your favorites.
@@ -57,7 +59,7 @@ The cards work on top of the integrations you already use, and draw only what ea
 - **Philips TV**: *Recording* and *New recording* tags, **Ambilight**, **Ambilight + Hue** and **screen** on / off buttons, and the optional **remote** (`show_remote`) sent as Philips keys
 - **Android / Google TV** (Android TV Remote): the optional **remote** (`show_remote`) sent as Android key codes
 - **Animated**: the record slides out of the sleeve and turns while playing, the equalizer bounces, glows while paused, a ring turns while buffering, the drawn speaker beats, the TV screen glows, the playing rooms of a group ring (see [Animations](#animations)); `prefers-reduced-motion` stops them
-- Drawn **speaker, TV and receiver** pictures for a player without artwork, following its `device_class`, and **device pictures** by model for Echo speakers and displays, HomePods and Apple TV boxes (see [Drawn pictures](#drawn-pictures))
+- Drawn **speaker, TV and receiver** pictures for a player without artwork, following its `device_class`, and **device pictures** by model for Echo speakers and displays, HomePods, Google Home Mini / Nest Mini, Apple TV and Mi Box streaming boxes and Yamaha RX-V receivers; `picture` picks another one (see [Drawn pictures](#drawn-pictures))
 - Header icon of the kind of player (speaker, speaker group, TV, receiver) in a tinted circle colored by its state, and a state chip on the title line
 - Collapsible sections (source, queue and favorites folded by default); a click elsewhere on the page folds them back
 - Detail button on the mini card (top right): it switches the mini card to the full card's content and back; a click anywhere outside the card brings the compact view back
@@ -76,14 +78,14 @@ Any `media_player` entity works: the card reads what the player supports. These 
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/sonos.png" alt="" width="16"> [Sonos](https://www.home-assistant.io/integrations/sonos/) (core) | Playback, seek, shuffle / repeat, volume per room, **groups** (join / unjoin), **sources** (Sonos favorites, line-in, TV), **favorites** from the Sonos favorites sensor (`sensor.sonos_favorites`, disabled by default in Home Assistant: enable it), "Track n of m" |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/music_assistant.png" alt="" width="16"> [Music Assistant](https://www.home-assistant.io/integrations/music_assistant/) (core) | Playback, seek, shuffle / repeat, volume per room, **groups** (players that can sync), **queue** (current and next track, queue length, through `music_assistant.get_queue`), favorites with Music Assistant URIs in the `favorites` option. Music Assistant also brings AirPlay, Chromecast, Squeezelite, DLNA and Snapcast speakers |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/squeezebox.png" alt="" width="16"> [Squeezebox (Lyrion Music Server)](https://www.home-assistant.io/integrations/squeezebox/) (core) | Playback, seek, shuffle / repeat, volume, **sync groups** (join / unjoin) |
-| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/cast.png" alt="" width="16"> [Google Cast](https://www.home-assistant.io/integrations/cast/) (core) | Playback, seek, volume, app name; Google Home speaker groups are players of their own (no join) |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/cast.png" alt="" width="16"> [Google Cast](https://www.home-assistant.io/integrations/cast/) (core) | Playback, seek, volume, app name, a drawn Google Home Mini / Nest Mini by model; Google Home speaker groups are players of their own (no join) |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/apple_tv.png" alt="" width="16"> [Apple TV](https://www.home-assistant.io/integrations/apple_tv/) (core: Apple TV, HomePod, AirPlay) | Playback, volume, the **app playing** in the subtitle (else the device's model), the **apps as sources**, the **episode** as *Series · S1E4*, a drawn box or speaker by model; an optional **remote** (`show_remote: true`): direction pad, select, menu, home and play / pause through the device's `remote` entity (`remote.send_command`). A **HomePod** is a speaker (volume and playback as it supports them); the integration has no grouping, so there is no join button |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/spotify.png" alt="" width="16"> [Spotify](https://www.home-assistant.io/integrations/spotify/) (core) | Playback, seek, shuffle / repeat, volume, **Spotify Connect devices** as sources |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/bluesound.png" alt="" width="16"> [Bluesound](https://www.home-assistant.io/integrations/bluesound/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/heos.png" alt="" width="16"> [HEOS](https://www.home-assistant.io/integrations/heos/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/linkplay.png" alt="" width="16"> [LinkPlay](https://www.home-assistant.io/integrations/linkplay/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/yamaha_musiccast.png" alt="" width="16"> [Yamaha MusicCast](https://www.home-assistant.io/integrations/yamaha_musiccast/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/snapcast.png" alt="" width="16"> [Snapcast](https://www.home-assistant.io/integrations/snapcast/) (core) | Playback, volume, sources, **groups** (join / unjoin) |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/jellyfin.png" alt="" width="16"> [Jellyfin](https://www.home-assistant.io/integrations/jellyfin/) (core) | One player per client session: the **episode** as *Series · S2E5* (or *Movie*), the **client app** in the subtitle (the session's device model, e.g. *Jellyfin Android TV*), a drawn TV when there is no artwork; **idle sessions** (an app left open, nothing playing) are left out of `players` and of the rooms (`hide_idle_sessions`) |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/alexa_media.png" alt="" width="16"> [Alexa Media Player](https://github.com/alandtse/alexa_media_player) (custom) | Echo speakers and groups: playback, volume, **Last called** badge (`last_called`), the **next alarm, timer and reminder** of the Echo (its *Next alarm / timer / reminder* sensors) in one line, a **do-not-disturb** button (its *Do not disturb* switch), **speaker groups** (*Everywhere*, multiroom groups) shown as groups (Alexa cannot join or unjoin speakers from Home Assistant), and Alexa content in `favorites` (`AMAZON_MUSIC`, `TUNEIN`, `SPOTIFY`…, or `custom` for a voice command) |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/philips_js.png" alt="" width="16"> [Philips TV](https://www.home-assistant.io/integrations/philips_js/) (core) | Power, volume, **sources** (channels, apps, HDMI), drawn TV picture, *Recording* / *New recording* tags, **Ambilight**, **Ambilight + Hue** and **screen** buttons (shown while the TV is on), **remote** (`show_remote`: direction pad, OK, back, home, play / pause) |
-| [Android TV Remote](https://www.home-assistant.io/integrations/androidtv_remote/) (core: Android TV, Google TV) | Power, volume, the app as source, drawn TV picture, **remote** (`show_remote`: direction pad, OK, back, home, play / pause) sent as Android key codes (`DPAD_UP`, `DPAD_CENTER`, `BACK`, `HOME`, `MEDIA_PLAY_PAUSE`…) through the device's `remote` entity; the player often only reports *on*, so the remote is the main control |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/androidtv.png" alt="" width="16"> [Android TV Remote](https://www.home-assistant.io/integrations/androidtv_remote/) (core: Android TV, Google TV) | Power, volume, the app as source, drawn TV picture (a streaming box for a Xiaomi Mi Box), **remote** (`show_remote`: direction pad, OK, back, home, play / pause) sent as Android key codes (`DPAD_UP`, `DPAD_CENTER`, `BACK`, `HOME`, `MEDIA_PLAY_PAUSE`…) through the device's `remote` entity; the player often only reports *on*, so the remote is the main control |
 | Receivers and TVs (<img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/denonavr.png" alt="" width="16"> [Denon AVR](https://www.home-assistant.io/integrations/denonavr/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/yamaha.png" alt="" width="16"> [Yamaha](https://www.home-assistant.io/integrations/yamaha/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/samsungtv.png" alt="" width="16"> [Samsung TV](https://www.home-assistant.io/integrations/samsungtv/), <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/images/webostv.png" alt="" width="16"> [LG webOS](https://www.home-assistant.io/integrations/webostv/)…) | Power, volume, **sources** and **sound modes**, drawn receiver or TV picture |
 
 ## Prerequisites
@@ -166,6 +168,7 @@ entity: media_player.living_room
 title: Music
 illustration: true
 illustration_theme: auto
+picture: auto
 entities:
   - media_player.kitchen
   - media_player.office
@@ -222,6 +225,8 @@ language: fr
 | `title` | both | Player name | Card title |
 | `illustration` | both | `true` | Illustrated header: the media room with the player's drawn device, the title on its wall and the state in the icon's colour and the subtitle; `false` keeps the classic header (icon, title, state chip) |
 | `illustration_theme` | both | `auto` | Day or night picture of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` forces one |
+| `picture` | both | `auto` | Drawn picture (and header icon) of the card's player: `auto` (from its model, else its `device_class`), `speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, `echo`, `echo_studio`, `echo_dot`, `echo_dot_puck`, `echo_pop`, `echo_show`, `echo_show_small`, `homepod` or `homepod_mini` (see [Drawn pictures](#drawn-pictures)). The other rooms keep their own; with several `players`, use `pictures` |
+| `pictures` | both | — | The same by player, for `players` and rooms: a map of `media_player` entities to a `picture` value; it wins over `picture`. YAML only (the visual editor keeps it) |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_subtitle` | both | `true` | Show the subtitle (group members, app or source) under the title |
 | `show_progress` | both | `true` | Progress bar and times (only while a track with a duration plays) |
@@ -354,7 +359,7 @@ show_remote: true
 
 ### Drawn pictures
 
-With no artwork, the card draws the device. Echo speakers and displays, HomePods and Apple TV boxes get a picture of their own, chosen from the **model** of their device in Home Assistant's device registry (tolerant: case, spacing and generation suffix do not matter); any other player keeps the speaker, TV or receiver picture of its `device_class`. These are original, stylized silhouettes of the general shape of each device, with no logo or brand. Only their lights move, and only while playing (a soft pulse, stopped by `prefers-reduced-motion`); the bodies follow the light or dark theme.
+With no artwork, the card draws the device. Echo speakers and displays, HomePods, Google Home Mini / Nest Mini speakers, Apple TV and Xiaomi Mi Box streaming boxes get a picture of their own, chosen from the **model** of their device in Home Assistant's device registry (tolerant: case, spacing and generation suffix do not matter); a Yamaha RX-V receiver with no `device_class` (MusicCast) gets the receiver; any other player keeps the speaker, TV or receiver picture of its `device_class`. These are original, stylized silhouettes of the general shape of each device, with no logo or brand. Only their lights move, and only while playing (a soft pulse, stopped by `prefers-reduced-motion`); the bodies follow the light or dark theme.
 
 | Family | Models | Light |
 |---|---|---|
@@ -367,12 +372,14 @@ With no artwork, the card draws the device. Echo speakers and displays, HomePods
 | Small display | Echo Show 5, 8, Echo Spot | screen and light bar |
 | Tall mesh speaker | HomePod, HomePod (gen 2) | violet halo on top |
 | Small mesh speaker | HomePod Mini | violet top surface (seen from above in the full card, straight on in the mini card) |
-| Streaming box | Apple TV, Apple TV 4K | blinking status light, a small screen with a play triangle while playing |
+| Fabric pebble | Google Home Mini, Google Nest Mini | four white lights on top |
+| Streaming box | Apple TV, Apple TV 4K, Xiaomi Mi Box | blinking status light, a small screen with a play triangle while playing |
 
 | | | | | |
 |---|---|---|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo.gif" alt="cylinder" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-studio.gif" alt="large cylinder" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-dot.gif" alt="sphere" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-dot-puck.gif" alt="puck" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-pop.gif" alt="half sphere" width="170"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-show.gif" alt="display" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-show-small.gif" alt="small display" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod.gif" alt="tall mesh speaker" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod-mini.gif" alt="small mesh speaker" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-apple-tv.gif" alt="streaming box" width="170"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-nest-mini.gif" alt="fabric pebble" width="170"> | | | | |
 
 In the dark theme:
 
@@ -380,12 +387,50 @@ In the dark theme:
 |---|---|---|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-dark.gif" alt="cylinder dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-studio-dark.gif" alt="large cylinder dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-dot-dark.gif" alt="sphere dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-dot-puck-dark.gif" alt="puck dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-pop-dark.gif" alt="half sphere dark" width="170"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-show-dark.gif" alt="display dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-echo-show-small-dark.gif" alt="small display dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod-dark.gif" alt="tall mesh speaker dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod-mini-dark.gif" alt="small mesh speaker dark" width="170"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-apple-tv-dark.gif" alt="streaming box dark" width="170"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-nest-mini-dark.gif" alt="fabric pebble dark" width="170"> | | | | |
 
 The small mesh speaker straight on, in the mini card:
 
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod-mini-front.gif" alt="small mesh speaker in the mini card" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/picture-homepod-mini-front-dark.gif" alt="small mesh speaker in the mini card dark" width="380"> |
+
+#### Choosing the picture
+
+When the device is not recognized, or to show another one, set `picture`. It changes the device in the illustrated header, the picture shown without artwork and the header icon:
+
+```yaml
+type: custom:media-mini-card
+entity: media_player.home_cinema
+picture: receiver
+```
+
+| `picture` | Family |
+|---|---|
+| `auto` | From the model, else the `device_class` |
+| `speaker`, `tv`, `receiver` | Generic speaker, TV, receiver |
+| `streaming_box` | Streaming box |
+| `nest_mini` | Fabric pebble |
+| `echo`, `echo_studio`, `echo_dot`, `echo_dot_puck`, `echo_pop` | Cylinder, large cylinder, sphere, puck, half sphere |
+| `echo_show`, `echo_show_small` | Display, small display |
+| `homepod`, `homepod_mini` | Tall mesh speaker, small mesh speaker |
+
+With several players, or for the rooms, `pictures` sets it by entity (YAML only):
+
+```yaml
+type: custom:media-card
+players:
+  - media_player.home_cinema
+  - media_player.tv_box
+pictures:
+  media_player.home_cinema: receiver
+  media_player.tv_box: streaming_box
+```
+
+| A TV box, found from its model | A speaker shown as a receiver (`picture: receiver`) |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-tv-box.png" alt="mini card, TV box" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-picture.png" alt="mini card with a chosen picture" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-tv-box-dark.png" alt="mini card, TV box dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-picture-dark.png" alt="mini card with a chosen picture dark" width="380"> |
 
 ## Screenshots
 
@@ -562,7 +607,7 @@ Contributions for additional languages are welcome!
 
 ## Credits
 
-Sonos, Music Assistant, Squeezebox, Google Cast, AirPlay, Apple TV, HomePod, Philips, Ambilight, Android TV, Google TV and Spotify are trademarks of their respective owners. This project is not affiliated with any of them. Icons from [Material Design Icons](https://pictogrammers.com/library/mdi/); the artworks of the screenshots are drawn for them.
+Sonos, Music Assistant, Squeezebox, Google Cast, AirPlay, Apple TV, HomePod, Philips, Ambilight, Android TV, Google TV, Google Home, Nest, Xiaomi, Mi Box, Yamaha, MusicCast and Spotify are trademarks of their respective owners. This project is not affiliated with any of them. Icons from [Material Design Icons](https://pictogrammers.com/library/mdi/); the artworks of the screenshots are drawn for them.
 
 ## License
 

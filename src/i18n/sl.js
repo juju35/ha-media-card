@@ -17,4 +17,5 @@ export default {
   remote: "Daljinec", r_up: "Gor", r_down: "Dol", r_left: "Levo", r_right: "Desno", r_select: "Izberi", r_menu: "Meni", r_home: "Domov", r_play_pause: "Predvajaj / premor", show_remote: "Prikaži daljinec (Apple TV, Philips TV, Android TV)", close_remote: "Zapri daljinec", ambilight: "Ambilight", ambilight_hue: "Ambilight + Hue", screen: "Vklopi ali izklopi zaslon", recording: "Snemanje", new_recording: "Nov posnetek",
   illustration: "Animirana ilustracija", illustration_theme: "Tema ilustracije", theme_auto: "Samodejno (sledi temi)", theme_day: "Dan", theme_night: "Noč",
   title_overflow: "Dolgi naslovi", overflow_ellipsis: "Skrajšaj s tropičjem", overflow_wrap: "V več vrsticah", overflow_scroll: "Drsenje", title_lines: "Vrstice pri prelomu", title_lines_helper: "Največje število vrstic pri prelomu (0: brez omejitve)",
+  picture: "Slika naprave", picture_auto: "Samodejno (glede na napravo)", picture_speaker: "Zvočnik", picture_tv: "Televizor", picture_receiver: "AV-sprejemnik", picture_streaming_box: "Multimedijska škatla", picture_helper: "Za predvajalnik te kartice; pri več predvajalnikih uporabite »pictures« v YAML",
 };

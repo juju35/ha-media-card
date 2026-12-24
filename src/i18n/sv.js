@@ -17,4 +17,5 @@ export default {
   remote: "Fjärrkontroll", r_up: "Upp", r_down: "Ned", r_left: "Vänster", r_right: "Höger", r_select: "Välj", r_menu: "Meny", r_home: "Hem", r_play_pause: "Spela / pausa", show_remote: "Visa fjärrkontrollen (Apple TV, Philips TV, Android TV)", close_remote: "Stäng fjärrkontrollen", ambilight: "Ambilight", ambilight_hue: "Ambilight + Hue", screen: "Slå på eller av skärmen", recording: "Spelar in", new_recording: "Ny inspelning",
   illustration: "Animerad illustration", illustration_theme: "Illustrationens tema", theme_auto: "Automatiskt (följer temat)", theme_day: "Dag", theme_night: "Natt",
   title_overflow: "Långa titlar", overflow_ellipsis: "Korta med ellips", overflow_wrap: "Radbryt över flera rader", overflow_scroll: "Rulla", title_lines: "Rader vid radbrytning", title_lines_helper: "Högsta antal rader vid radbrytning (0: ingen gräns)",
+  picture: "Enhetsbild", picture_auto: "Automatiskt (efter enheten)", picture_speaker: "Högtalare", picture_tv: "Tv", picture_receiver: "Receiver", picture_streaming_box: "Mediebox", picture_helper: "För kortets spelare; använd ”pictures” i YAML vid flera spelare",
 };

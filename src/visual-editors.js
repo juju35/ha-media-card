@@ -2,7 +2,7 @@
 // Visual editors (ha-form)
 // ---------------------------------------------------------------------------
 import { DEFAULT_COLLAPSED, SECTIONS } from "./core.js";
-import { lang, listedPlayers, t } from "./helpers.js";
+import { PICTURE_NAMES, lang, listedPlayers, t } from "./helpers.js";
 import { MediaCard, OVERFLOWS } from "./cards.js";
 
 export const LANGUAGES = [
@@ -30,7 +30,21 @@ export const LANGUAGES = [
   ["el", "Ελληνικά"],
 ];
 
-export const HELPERS = { zoom: "zoom_helper", players: "players_helper", title_lines: "title_lines_helper" };
+export const HELPERS = { zoom: "zoom_helper", players: "players_helper", title_lines: "title_lines_helper", picture: "picture_helper" };
+
+// Names of the pictures drawn for a product line; the generic ones are translated (`picture_<name>`).
+export const PICTURE_LABELS = {
+  echo: "Echo",
+  echo_studio: "Echo Studio",
+  echo_dot: "Echo Dot",
+  echo_dot_puck: "Echo Dot (Gen1 - Gen3)",
+  echo_pop: "Echo Pop",
+  echo_show: "Echo Show 10 / 15",
+  echo_show_small: "Echo Show 5 / 8",
+  homepod: "HomePod",
+  homepod_mini: "HomePod mini",
+  nest_mini: "Google Home Mini / Nest Mini",
+};
 
 // Several players stacked in the card (both editors).
 // Lists of players that accept `- entity: media_player.x` as well as plain ids in the YAML.
@@ -149,12 +163,13 @@ export class MediaCardEditor extends MediaEditorBase {
   }
 
   static get defaults() {
-    return { collapsed: DEFAULT_COLLAPSED, illustration_theme: "auto", title_overflow: "ellipsis", title_lines: 2 };
+    return { collapsed: DEFAULT_COLLAPSED, illustration_theme: "auto", picture: "auto", title_overflow: "ellipsis", title_lines: 2 };
   }
 
   static extraFields(tr) {
     return [
       { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((v) => ({ value: v, label: tr(`theme_${v}`) })) } } },
+      { name: "picture", selector: { select: { mode: "dropdown", options: ["auto", ...PICTURE_NAMES].map((v) => ({ value: v, label: PICTURE_LABELS[v] || tr(`picture_${v}`) })) } } },
       { name: "title_overflow", selector: { select: { mode: "dropdown", options: OVERFLOWS.map((v) => ({ value: v, label: tr(`overflow_${v}`) })) } } },
       { name: "title_lines", selector: { number: { min: 0, max: 6, mode: "box" } } },
       PLAYERS_FIELD,

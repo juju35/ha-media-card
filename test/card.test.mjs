@@ -790,6 +790,18 @@ test("title_overflow: in both visual editors, default values kept out of the YAM
   }
 });
 
+test("picture: in both visual editors, every choice labelled, `auto` kept out of the YAML and `pictures` kept in it", () => {
+  for (const Editor of [mc.MediaCardEditor, mc.MediaMiniCardEditor]) {
+    const pictures = { [LIVING]: "receiver" };
+    const { form, events } = editorForm(Editor, { entity: LIVING, pictures });
+    const { options } = form.schema.find((f) => f.name === "picture").selector.select;
+    assert.deepEqual([...options.map((o) => o.value)], ["auto", ...mc.PICTURE_NAMES]);
+    for (const o of options) assert.ok(o.label && !o.label.startsWith("picture_"), o.value);
+    form.listeners["value-changed"]({ stopPropagation() {}, detail: { value: { ...form.data, picture: "auto" } } });
+    assert.deepEqual(JSON.parse(JSON.stringify(events[0].detail.config)), { entity: LIVING, pictures });
+  }
+});
+
 test("visual editors: drawn before the language's translations were in, relabelled once they are (same config)", () => {
   const fr = mc.STRINGS.fr;
   const saved = { ...fr };

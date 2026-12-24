@@ -620,7 +620,7 @@ export class MediaBase extends HTMLElement {
   _header(id, s) {
     const c = this._config;
     const cls = statusClass(s?.state);
-    const icon = groupOf(s).length > 1 || isAlexaGroup(this._hass, id) ? ICONS.speakers : ICONS[kindFor(this._hass, id, s)];
+    const icon = groupOf(s).length > 1 || isAlexaGroup(this._hass, id) ? ICONS.speakers : ICONS[kindFor(this._hass, this._config, id, s)];
     const sub = this._subtitle(id, s);
     const back = isStacked(c) && this._active ? this._iconButton("back", ICONS.back, this._t("back"), "zoom back") : "";
     if (c.illustration !== false) {
@@ -646,8 +646,8 @@ export class MediaBase extends HTMLElement {
   // The banner: the media room with the player's device in front, the title on its wall (`text`).
   _banner(id, s, text) {
     const st = s?.state;
-    const kind = s ? kindFor(this._hass, id, s) : "speaker";
-    const family = s ? familyOf(this._hass, id) : "";
+    const kind = s ? kindFor(this._hass, this._config, id, s) : "speaker";
+    const family = s ? familyOf(this._hass, this._config, id) : "";
     const on = st === "playing" || (st === "on" && kind !== "speaker");
     const draw = DEVICE_PICTURES[family] || PICTURES[kind];
     const screen = st === "playing" || st === "buffering" ? "play" : st === "paused" ? "pause" : st === "on" || st === "idle" ? "lit" : "off";
@@ -674,10 +674,10 @@ export class MediaBase extends HTMLElement {
     const st = s?.state;
     const label = esc(s?.attributes?.media_title || nameOf(this._hass, id));
     if (!art) {
-      const kind = kindFor(this._hass, id, s);
+      const kind = kindFor(this._hass, this._config, id, s);
       const on = st === "playing" || (st === "on" && kind !== "speaker");
       const f = FINISH[this._hass.themes?.darkMode ? "dark" : "light"];
-      const draw = DEVICE_PICTURES[familyOf(this._hass, id)] || PICTURES[kind];
+      const draw = DEVICE_PICTURES[familyOf(this._hass, this._config, id)] || PICTURES[kind];
       return `<div class="pic-box clickable" role="button" tabindex="0" aria-label="${label}" data-entity="${esc(id)}">${draw(on, f, front)}</div>`;
     }
     const over = st === "buffering" ? `<div class="spinner"></div>` : st === "playing" || st === "paused" ? `<div class="eq ${st}"><i></i><i></i><i></i><i></i></div>` : "";
@@ -1106,7 +1106,7 @@ export class MediaCard extends MediaBase {
             ? this._btn(member ? "leave" : "join", ICONS.link, this._t(member ? "leave" : "join", { name }), { on: member, target: rid, disabled: offline(s) })
             : "";
         return `<div class="room${isMain ? " current" : ""}">
-          <div class="room-icon ${statusClass(s?.state)}${ring}">${svgIcon(ICONS[kindFor(this._hass, rid, s)])}</div>
+          <div class="room-icon ${statusClass(s?.state)}${ring}">${svgIcon(ICONS[kindFor(this._hass, this._config, rid, s)])}</div>
           <div class="room-main">
             <div class="room-name clickable" role="button" tabindex="0" data-action="show_player" data-target="${esc(rid)}" title="${esc(this._t("show_player", { name }))}">${esc(name)}</div>
             ${this._mt("room-sub", sub)}

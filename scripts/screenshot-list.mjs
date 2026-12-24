@@ -60,6 +60,9 @@ export const shots = [
   // Philips TV: recording tag, Ambilight, Ambilight + Hue and screen buttons, the remote (Philips keys).
   ...pair("card-philips-tv", { type: "media-card", width: 460, extras: true, config: { entity: "media_player.bedroom_philips_tv", show_remote: true, collapsed: ["queue", "favorites"] } }),
   ...pair("mini-card-philips-tv", { type: "media-mini-card", width: 380, extras: true, config: { entity: "media_player.bedroom_philips_tv", show_remote: true } }),
+  // The device picture: found from the model (a TV box that reports itself as a TV), and chosen with `picture`.
+  ...pair("mini-card-tv-box", { type: "media-mini-card", width: 380, extras: true, config: { entity: "media_player.guest_room_tv_box" } }),
+  ...pair("mini-card-picture", { type: "media-mini-card", width: 380, config: { entity: "media_player.bathroom", title: "Home cinema", picture: "receiver" } }),
   // Narrow cards: the full card at 6 of 12 columns of a phone's Sections view, the mini card likewise.
   ...pair("card-narrow", { type: "media-card", width: 238, config: { entity: LIVING, collapsed: ALL } }),
   ...pair("mini-card-narrow", { type: "media-mini-card", width: 170, config: { entity: LIVING } }),
@@ -79,6 +82,7 @@ export const gifs = [
   ...pair("speaker", { type: "media-card", width: 460, config: { entity: "media_player.bathroom", collapsed: ALL }, overrides: {} }),
   ...pair("tv", { type: "media-card", width: 460, config: { entity: "media_player.tv", collapsed: ALL }, overrides: {} }),
   // Drawn device pictures by model family (no artwork): the light ring or halo glows, the body beats while playing.
+  // One file per family, named after it: picture-echo, picture-nest-mini…
   ...Object.entries(FAMILY_PLAYERS).flatMap(([family, entity]) =>
     pair(`picture-${family.replace(/_/g, "-")}`, { type: "media-card", width: 460, extras: true, config: { entity, collapsed: ALL }, overrides: {} }),
   ),
