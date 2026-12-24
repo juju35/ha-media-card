@@ -470,6 +470,7 @@ test("room_type: the player's area, the chosen room, the living room when nothin
   assert.notEqual(kitchen, quiet);
   assert.equal(art({ room_type: "kitchen" }, { name: "Chambre" }), kitchen);
   assert.notEqual(art({ room_type: "none" }, { name: "Cuisine" }), kitchen);
+  for (const name of ["Balcon", "Balkon", "Loggia"]) assert.equal(mc.mcRoomType({}, { name }), "loggia", name);
 });
 
 test("every room has a picture of its own, clean markup, day and night", () => {
