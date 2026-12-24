@@ -2,6 +2,7 @@
 // Cards
 // ---------------------------------------------------------------------------
 import { playerScene } from "./scene-player.js";
+import { mcRoomType } from "./scene-rooms.js";
 import { bannerScene, fitScene } from "./scene-banner.js";
 import { CONFIRM_GUARD_MS, DEFAULT_COLLAPSED, F, ICONS, PENDING_MS, PLATFORMS } from "./core.js";
 import { ALEXA_STYLE, DEVICE_PICTURES, FINISH, PHILIPS_STYLE, PICTURES, REMOTE_POPUP_STYLE, REMOTE_STYLE, SCENE_STYLE, accentStyle, alexaExtras, artOf, cssUrl, deviceOf, duration, esc, familyOf, favoritesOf, favoritesSensor, findPlayer, fmtTime, groupOf, has, iconClass, isActive, isAlexaGroup, isAppleTv, isJellyfin, isMusicAssistant, isNight, isOff, isPlaying, isStacked, kindFor, lang, listedPlayers, memberState, nameOf, offline, philipsExtras, platformOf, position, remoteCommand, remoteOf, roomIds, sameDeps, stackedPlayers, statusClass, svgIcon, t, textWidth, volPct } from "./helpers.js";
@@ -643,7 +644,14 @@ export class MediaBase extends HTMLElement {
       </div>`;
   }
 
-  // The banner: the player's device in a quiet living room, the title on its wall (`text`).
+  // The room of the player's area, or the one chosen; null when nothing tells it.
+  _room(id) {
+    const h = this._hass;
+    const entry = h?.entities?.[id];
+    return mcRoomType(this._config, h?.areas?.[entry?.area_id ?? h?.devices?.[entry?.device_id]?.area_id]);
+  }
+
+  // The banner: the player's device in its room, the title on its wall (`text`).
   _banner(id, s, text) {
     const st = s?.state;
     const kind = s ? kindFor(this._hass, this._config, id, s) : "speaker";
@@ -652,7 +660,8 @@ export class MediaBase extends HTMLElement {
     const draw = DEVICE_PICTURES[family] || PICTURES[kind];
     const screen = st === "playing" || st === "buffering" ? "play" : st === "paused" ? "pause" : st === "on" || st === "idle" ? "lit" : "off";
     const night = isNight(this._hass, this._config);
-    const scene = bannerScene({ night, state: { kind, family, screen, on }, draw: (k) => playerScene(k, { kind, family, screen, device: draw(on, FINISH.dark) }) });
+    const room = this._room(id);
+    const scene = bannerScene({ room, night, state: { kind, family, screen, on }, draw: (k) => playerScene(k, { kind, family, screen, room, device: draw(on, FINISH.dark) }) });
     return `<div class="banner${night ? " night" : ""}">${scene}<div class="mc-floor" aria-hidden="true"></div><div class="htext">${text}</div>${this._zoomButton()}</div>`;
   }
 

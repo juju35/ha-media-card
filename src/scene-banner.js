@@ -3,6 +3,38 @@
 // ---------------------------------------------------------------------------
 import { WALLS, countIds, floorSvg, scenePalette, wallSvg } from "./scene-kit.js";
 
+// The wall and the floor of each room; the living room is the picture without a room too.
+const PLACES = {
+  none: ["warm", "parquet"],
+  living: ["main", "parquet"],
+  kitchen: ["cool", "tiles"],
+  dining: ["peach", "parquet"],
+  bedroom: ["lilac", "parquet"],
+  kids: ["peach", "parquet"],
+  bathroom: ["aqua", "tiles"],
+  toilets: ["mint", "tiles"],
+  hallway: ["hall", "parquet"],
+  entry: ["warm", "tiles"],
+  office: ["ice", "parquet"],
+  laundry: ["cool", "tiles"],
+  loggia: ["deck", "deck"],
+  garage: ["ice", "concrete"],
+  nursery: ["mint", "parquet"],
+  teen: ["ice", "parquet"],
+  guest: ["warm", "parquet"],
+  cinema: ["lilac", "parquet"],
+  gym: ["aqua", "concrete"],
+  games: ["peach", "parquet"],
+  workshop: ["hall", "concrete"],
+  cellar: ["stone", "concrete"],
+  attic: ["attic", "parquet"],
+  veranda: ["deck", "tiles"],
+  terrace: ["deck", "deck"],
+  garden: ["deck", "lawn"],
+  pool: ["deck", "concrete"],
+};
+const FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck", lawn: "sky" };
+
 // A picture is drawn once for each state it is shown in: the cards are redrawn at every state change of the house.
 const drawn = new Map();
 const once = (layer, key, draw) => {
@@ -17,10 +49,12 @@ const once = (layer, key, draw) => {
 
 // The wall and the floor over the banner's width, then the picture at its right edge. `state`: all that the picture
 // depends on, `draw(k)` draws it.
-export const bannerScene = ({ wall = "main", night, state, draw }) => {
-  const k = scenePalette(WALLS[wall], night);
-  const walls = once("w", `${wall} ${night}`, () => wallSvg(k) + floorSvg(k));
-  const art = once("s", JSON.stringify([wall, night, state]), () => draw(k));
+export const bannerScene = ({ room = null, night, state, draw }) => {
+  const [wall, floor] = PLACES[room ?? "living"];
+  const ground = FLOORS[floor];
+  const k = scenePalette([...WALLS[wall].slice(0, 2), ...WALLS[ground].slice(2)], night);
+  const walls = once("w", `${wall} ${ground} ${night}`, () => wallSvg(k, wall) + floorSvg(k, ground));
+  const art = once("s", JSON.stringify([room, night, state]), () => draw(k));
   return `<svg class="walls" width="100%" height="90" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible"><g transform="translate(-456 0)">${walls}</g></svg></svg>
     <div class="scene" aria-hidden="true"><svg viewBox="200 -30 256 120" focusable="false">${art}</svg></div>`;
 };
