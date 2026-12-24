@@ -175,6 +175,8 @@ title: Music
 illustration: true
 illustration_theme: auto
 picture: auto
+pictures:
+  media_player.kitchen: nest_mini
 entities:
   - media_player.kitchen
   - media_player.office
@@ -231,7 +233,7 @@ language: fr
 | `title` | both | Player name | Card title |
 | `illustration` | both | `true` | Illustrated header: the media room with the player's drawn device, the title on its wall and the state in the icon's colour and the subtitle; `false` keeps the classic header (icon, title, state chip) |
 | `illustration_theme` | both | `auto` | Day or night picture of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` forces one |
-| `picture` | both | `auto` | Drawn picture (and header icon) of the card's player: `auto` (from its model, else its `device_class`), `speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, `echo`, `echo_studio`, `echo_dot`, `echo_dot_puck`, `echo_pop`, `echo_show`, `echo_show_small`, `homepod` or `homepod_mini` (see [Drawn pictures](#drawn-pictures)). The other rooms keep their own; with several `players`, use `pictures` |
+| `picture` | both | `auto` | Drawn picture (and header icon) of the card's player: `auto` (from its model, else its `device_class`), `speaker`, `tv`, `receiver`, `streaming_box`, `nest_mini`, `echo`, `echo_studio`, `echo_dot`, `echo_dot_puck`, `echo_pop`, `echo_show`, `echo_show_small`, `homepod` or `homepod_mini` (see [Drawn pictures](#drawn-pictures)). The other rooms keep their own; with several `players`, use `pictures`. While the player is grouped, the header keeps the group icon |
 | `pictures` | both | — | The same by player, for `players` and rooms: a map of `media_player` entities to a `picture` value; it wins over `picture`. YAML only (the visual editor keeps it) |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_subtitle` | both | `true` | Show the subtitle (group members, app or source) under the title |

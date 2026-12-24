@@ -575,7 +575,7 @@ export const pebbleSvg = (on, f) =>
   <path d="M18 77C18 99 40 109 70 109S122 99 122 77z" fill="${f[2]}"/>
   <ellipse cx="70" cy="75" rx="53" ry="27" fill="${f[1]}" stroke="${f[2]}" stroke-width="1.2"/>
   ${[0.86, 0.7, 0.54, 0.38, 0.2].map((k) => `<ellipse cx="70" cy="75" rx="${(53 * k).toFixed(1)}" ry="${(27 * k).toFixed(1)}" fill="none" stroke="${f[2]}" stroke-width=".9" stroke-dasharray="1.6 2.6" opacity=".7"/>`).join("")}
-  <g${lit(on)} fill="#fff" opacity="${lightOpacity(on)}">${[55, 65, 75, 85].map((x) => `<circle cx="${x}" cy="75" r="2.7"/>`).join("")}</g>`);
+  <g${lit(on)} fill="#fff" opacity="${lightOpacity(on)}">${[55, 65, 75, 85].map((x) => `<circle cx="${x}" cy="75" r="2.9" stroke="${f[2]}" stroke-width="1.1"/>`).join("")}</g>`);
 
 export const DEVICE_PICTURES = {
   echo: cylinderSvg,

@@ -314,6 +314,20 @@ test("pictures: by entity, for stacked players and rooms; picture is for the car
   assert.match(html(c), DRAWN.pebble, "another room keeps its own picture");
 });
 
+test("pictures: the icon of a room, the lines of the mini card, and the group icon kept in the header", () => {
+  const icon = (h) => h.match(/class="room-icon[^>]*>[\s\S]*?<\/svg>/g).join("");
+  const rooms = { entity: BATH, entities: [NEST] };
+  assert.ok(!icon(html(card(rooms))).includes(ICON.tv));
+  assert.ok(icon(html(card({ ...rooms, pictures: { [NEST]: "tv" } }))).includes(ICON.tv));
+  const lines = (config) => html(card({ players: [BATH, NEST], ...config }, makeHass(), mc.MediaMiniCard)).split('class="prow"').slice(1);
+  assert.match(lines({})[0], DRAWN.speaker);
+  const [first, second] = lines({ pictures: { [BATH]: "streaming_box" } });
+  assert.match(first, DRAWN.box);
+  assert.match(second, DRAWN.pebble, "the other line keeps its own");
+  const header = html(card({ entity: "media_player.living_room", picture: "receiver" })).match(/class="type-icon[^>]*>[\s\S]*?<\/svg>/)[0];
+  assert.ok(!header.includes(ICON.receiver) && header.includes("M14,10A3,3"), "grouped: the group icon");
+});
+
 test("HomePod mini: seen from slightly above in the full card (+ and − on its top), straight on in the mini card", () => {
   const draw = mc.DEVICE_PICTURES.homepod_mini;
   const f = ["#fff", "#ccc", "#999"];
