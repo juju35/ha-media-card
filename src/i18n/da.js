@@ -17,4 +17,5 @@ export default {
   remote: "Fjernbetjening", r_up: "Op", r_down: "Ned", r_left: "Venstre", r_right: "Højre", r_select: "Vælg", r_menu: "Menu", r_home: "Hjem", r_play_pause: "Afspil / pause", show_remote: "Vis fjernbetjeningen (Apple TV, Philips TV, Android TV)", close_remote: "Luk fjernbetjeningen", ambilight: "Ambilight", ambilight_hue: "Ambilight + Hue", screen: "Tænd eller sluk skærmen", recording: "Optager", new_recording: "Ny optagelse",
   illustration: "Animeret illustration", illustration_theme: "Illustrationens tema", theme_auto: "Automatisk (følger temaet)", theme_day: "Dag", theme_night: "Nat",
   title_overflow: "Lange titler", overflow_ellipsis: "Afkort med ellipse", overflow_wrap: "Ombryd over flere linjer", overflow_scroll: "Rul", title_lines: "Linjer ved ombrydning", title_lines_helper: "Maksimalt antal linjer ved ombrydning (0: ingen grænse)",
+  picture: "Enhedsbillede", picture_auto: "Automatisk (efter enheden)", picture_speaker: "Højttaler", picture_tv: "Tv", picture_receiver: "Receiver", picture_streaming_box: "Medieboks", picture_helper: "For dette korts afspiller; brug “pictures” i YAML ved flere afspillere",
 };

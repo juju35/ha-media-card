@@ -199,7 +199,7 @@ test("HomePod: a speaker, with its drawn mesh speaker and no join button", () =>
   assert.doesNotMatch(h, /data-action="join"/);
 });
 
-test("device pictures: model → family, tolerant, Amazon and Apple only", () => {
+test("device pictures: model → family, tolerant, by maker", () => {
   const pf = mc.pictureFamily;
   const cases = [
     ["Echo (Gen2)", "Amazon", "echo"],
@@ -221,8 +221,15 @@ test("device pictures: model → family, tolerant, Amazon and Apple only", () =>
     ["HomePod (gen 2)", "Apple", "homepod"],
     ["HomePod Mini", "Apple", "homepod_mini"],
     ["homepod mini", "Apple", "homepod_mini"],
-    ["Apple TV 4K (gen 3)", "Apple", "apple_tv"],
-    ["Apple TV 4", "Apple", "apple_tv"],
+    ["Apple TV 4K (gen 3)", "Apple", "streaming_box"],
+    ["Apple TV 4", "Apple", "streaming_box"],
+    ["Google Home Mini", "Google Inc.", "nest_mini"],
+    ["Google Nest Mini", "Google Inc.", "nest_mini"],
+    ["Nest Mini", "Google", "nest_mini"],
+    ["MIBOX3", "Xiaomi", "streaming_box"],
+    ["MIBOX3 (Android TV)", "Xiaomi", "streaming_box"],
+    ["Mi Box S", "Xiaomi", "streaming_box"],
+    ["RX-V481", "Yamaha Corporation", "receiver"],
   ];
   for (const [model, maker, family] of cases) assert.equal(pf(model, maker), family, model);
   assert.equal(pf("Echo Auto", "Amazon"), "", "not a speaker of these families");
@@ -230,6 +237,8 @@ test("device pictures: model → family, tolerant, Amazon and Apple only", () =>
   assert.equal(pf("Speaker Group", "Amazon"), "");
   assert.equal(pf("AirPort Express (gen 2)", "Apple"), "");
   assert.equal(pf("HomePod", "Sonos"), "", "another manufacturer");
+  for (const [model, maker] of [["Google Home", "Google Inc."], ["Google Cast Group", "Google Inc."], ["Nest Hub", "Google Inc."], ["MiTV-AXSO0", "Xiaomi"], ["WX-021", "Yamaha Corporation"], ["MIBOX3", ""]])
+    assert.equal(pf(model, maker), "", model);
   assert.equal(pf("Echo Pop", "", "alexa_media"), "echo_pop", "no manufacturer: the integration decides");
   assert.equal(pf("Echo Pop", "", "sonos"), "");
   assert.equal(pf("", "Amazon"), "");
@@ -238,7 +247,7 @@ test("device pictures: model → family, tolerant, Amazon and Apple only", () =>
     assert.match(on, /^<svg class="pic"/);
     assert.match(on, /class="glow"/, "the lights pulse while playing");
     assert.doesNotMatch(draw(false, ["#fff", "#ccc", "#999"]), /class="glow"/, "still when not playing");
-    assert.doesNotMatch(on, /<text|Amazon|Apple|Echo|HomePod/i, "no brand, logo or name in the drawing");
+    assert.doesNotMatch(on, /<text|Amazon|Apple|Echo|HomePod|Google|Nest|Xiaomi/i, "no brand, logo or name in the drawing");
   }
 });
 
@@ -247,6 +256,76 @@ test("device pictures: shown for the matching devices only, generic picture othe
   assert.match(html(card({ entity: ECHO }, makeHass(noArt(ECHO)))), /M33 96a42 42 0 1 1 74 0z/, "Echo Dot (5th Gen): the sphere");
   const generic = html(card({ entity: "media_player.bathroom" }));
   assert.match(generic, /<rect x="40" y="6" width="60" height="104" rx="14"/, "a player with no known device keeps the generic speaker");
+});
+
+// What tells the pictures apart, in the banner as in the artwork's place.
+const DRAWN = { speaker: /width="60" height="104" rx="14"/, box: /M30 72L42 62H110L98 72z/, pebble: /cx="70" cy="75" rx="53" ry="27"/, sphere: /M33 96a42 42 0 1 1 74 0z/ };
+const BATH = "media_player.bathroom";
+const BOX = "media_player.guest_room_tv_box";
+const NEST = "media_player.demo_nest_mini";
+const ICON = { tv: "M21,17H3V5H21", receiver: "M3,7H21A1,1" };
+
+test("device pictures: a Mi Box, a Nest Mini and a MusicCast receiver are recognized", () => {
+  for (const Card of [mc.MediaCard, mc.MediaMiniCard]) {
+    const box = html(card({ entity: BOX }, makeHass(), Card));
+    assert.equal(box.match(new RegExp(DRAWN.box, "g")).length, 2, "banner and artwork, although its device_class is tv");
+    assert.ok(box.includes(ICON.tv));
+    assert.equal(html(card({ entity: NEST }, makeHass(), Card)).match(new RegExp(DRAWN.pebble, "g")).length, 2);
+  }
+  const amp = (attributes) => {
+    const hass = makeHass(home({ [BATH]: { attributes: { device_class: undefined, ...attributes } } }));
+    hass.devices = { ...devices, amp: { id: "amp", manufacturer: "Yamaha Corporation", model: "RX-V481" } };
+    hass.entities = { ...hass.entities, [BATH]: { entity_id: BATH, platform: "yamaha_musiccast", device_id: "amp" } };
+    return html(card({ entity: BATH }, hass));
+  };
+  assert.ok(amp({}).includes(ICON.receiver), "no device_class: the model tells");
+  assert.doesNotMatch(amp({}), DRAWN.speaker);
+  assert.match(amp({ device_class: "speaker" }), DRAWN.speaker, "a device_class set by the user stays");
+});
+
+test("picture: forces the picture and the icon of the card's player, over its model and device_class", () => {
+  for (const Card of [mc.MediaCard, mc.MediaMiniCard]) {
+    const h = html(card({ entity: BATH, picture: "receiver" }, makeHass(), Card));
+    assert.ok(h.includes(ICON.receiver));
+    assert.doesNotMatch(h, DRAWN.speaker);
+    assert.match(html(card({ entity: ECHO, picture: "nest_mini" }, makeHass(home({ [ECHO]: { attributes: { entity_picture: undefined } } })), Card)), DRAWN.pebble);
+    assert.doesNotMatch(html(card({ entity: BOX, picture: "tv" }, makeHass(), Card)), DRAWN.box, "back to the TV");
+  }
+  assert.match(html(card({ players: [BATH], picture: "streaming_box" })), DRAWN.box, "a single entry in players");
+  for (const name of mc.PICTURE_NAMES) assert.match(html(card({ entity: BATH, picture: name })), /class="mc-dev"/, name);
+});
+
+test("picture: auto, an unknown name or markup keeps the automatic picture", () => {
+  const auto = html(card({ entity: NEST })).replace(/mc\d+-/g, "");
+  for (const picture of ["auto", "toaster", "constructor", "__proto__", '"><img src=x onerror=alert(1)>', 3, ["tv"], {}])
+    assert.equal(html(card({ entity: NEST, picture })).replace(/mc\d+-/g, ""), auto, String(picture));
+  for (const pictures of [null, "tv", ["tv"], { [NEST]: "toaster" }]) assert.equal(html(card({ entity: NEST, pictures })).replace(/mc\d+-/g, ""), auto);
+});
+
+test("pictures: by entity, for stacked players and rooms; picture is for the card's own player only", () => {
+  const players = [BATH, NEST];
+  assert.match(html(card({ players, pictures: { [BATH]: "streaming_box" } })), DRAWN.box);
+  assert.doesNotMatch(html(card({ players, picture: "streaming_box" })), DRAWN.box, "picture alone does not repaint every player");
+  assert.match(html(card({ entity: BATH, picture: "echo_dot", pictures: { [BATH]: "streaming_box" } })), DRAWN.box, "pictures wins");
+  assert.match(html(card({ entity: BATH, picture: "echo_dot", pictures: { [BATH]: "auto" } })), DRAWN.speaker);
+  const c = card({ entity: BATH, entities: [NEST], picture: "echo_dot" });
+  assert.match(html(c), DRAWN.sphere);
+  click(c, { action: "show_player", target: NEST });
+  assert.match(html(c), DRAWN.pebble, "another room keeps its own picture");
+});
+
+test("pictures: the icon of a room, the lines of the mini card, and the group icon kept in the header", () => {
+  const icon = (h) => h.match(/class="room-icon[^>]*>[\s\S]*?<\/svg>/g).join("");
+  const rooms = { entity: BATH, entities: [NEST] };
+  assert.ok(!icon(html(card(rooms))).includes(ICON.tv));
+  assert.ok(icon(html(card({ ...rooms, pictures: { [NEST]: "tv" } }))).includes(ICON.tv));
+  const lines = (config) => html(card({ players: [BATH, NEST], ...config }, makeHass(), mc.MediaMiniCard)).split('class="prow"').slice(1);
+  assert.match(lines({})[0], DRAWN.speaker);
+  const [first, second] = lines({ pictures: { [BATH]: "streaming_box" } });
+  assert.match(first, DRAWN.box);
+  assert.match(second, DRAWN.pebble, "the other line keeps its own");
+  const header = html(card({ entity: "media_player.living_room", picture: "receiver" })).match(/class="type-icon[^>]*>[\s\S]*?<\/svg>/)[0];
+  assert.ok(!header.includes(ICON.receiver) && header.includes("M14,10A3,3"), "grouped: the group icon");
 });
 
 test("HomePod mini: seen from slightly above in the full card (+ and − on its top), straight on in the mini card", () => {

@@ -138,19 +138,35 @@ export const remoteOf = (hass, id) => {
   return rid && hass.states?.[rid] ? rid : null;
 };
 
-// Picture family of a player's device (its model in the device registry), "" for a generic picture.
-export const familyOf = (hass, id) => {
+// Picture asked for in the config, "" for an automatic one: `pictures` by entity id, else `picture`, for the card's
+// own player only (not another room shown by a click, nor stacked players). An unknown name counts as `auto`.
+export const chosenPicture = (hass, config, id) => {
+  const own = config?.pictures?.[id];
+  const name = own ?? (config?.picture && !isStacked(config) && findPlayer(hass, config).id === id ? config.picture : "");
+  return PICTURE_NAMES.includes(name) ? name : "";
+};
+// Picture of a player's device by its model in the device registry, "" when the model is not a known one.
+export const modelPicture = (hass, id) => {
   const d = deviceOf(hass, id);
   return d ? pictureFamily(d.model, d.manufacturer, platformOf(hass, id)) : "";
 };
-export const SCREEN_FAMILIES = new Set(["apple_tv", "echo_show", "echo_show_small"]);
+// Picture family of a player's device, "" for a generic picture (speaker, TV, receiver: see kindFor).
+export const familyOf = (hass, config, id) => {
+  const name = chosenPicture(hass, config, id) || modelPicture(hass, id);
+  return PICTURES[name] ? "" : name;
+};
+export const SCREEN_FAMILIES = new Set(["streaming_box", "echo_show", "echo_show_small"]);
+const kindOfPicture = (name) => (PICTURES[name] ? name : SCREEN_FAMILIES.has(name) ? "tv" : "speaker");
 
-// Kind of device of a player (header icon, generic picture): its device_class first, then its device's model; a
+// Kind of device of a player (header icon, generic picture): the picture chosen in the config, else its
+// device_class, then its device's model; a
 // Jellyfin session is a screen, an Apple TV device with apps (sources) too.
-export const kindFor = (hass, id, s) => {
+export const kindFor = (hass, config, id, s) => {
+  const chosen = chosenPicture(hass, config, id);
+  if (chosen) return kindOfPicture(chosen);
   if (s?.attributes?.device_class) return kindOf(s);
-  const family = familyOf(hass, id);
-  if (family) return SCREEN_FAMILIES.has(family) ? "tv" : "speaker";
+  const model = modelPicture(hass, id);
+  if (model) return kindOfPicture(model);
   if (isJellyfin(hass, id)) return "tv";
   if (isAppleTv(hass, id)) return Array.isArray(s?.attributes?.source_list) && s.attributes.source_list.length ? "tv" : "speaker";
   return kindOf(s);
@@ -553,6 +569,14 @@ export const boxSvg = (on, f) =>
   <path d="M98 72L110 62V94Q110 98 106 100L98 104z" fill="${f[1]}" stroke="${f[2]}" stroke-width="1.2" stroke-linejoin="round" opacity=".85"/>
   <circle${lit(on)} cx="38" cy="96" r="2" fill="${on ? "#fff" : f[2]}" stroke="${f[2]}" stroke-width=".5"/>`);
 
+// Fabric pebble (small round speaker), seen from above: a cloth top with four white lights, a rounded base.
+export const pebbleSvg = (on, f) =>
+  svgPic(`${shadow(50, 109)}
+  <path d="M18 77C18 99 40 109 70 109S122 99 122 77z" fill="${f[2]}"/>
+  <ellipse cx="70" cy="75" rx="53" ry="27" fill="${f[1]}" stroke="${f[2]}" stroke-width="1.2"/>
+  ${[0.86, 0.7, 0.54, 0.38, 0.2].map((k) => `<ellipse cx="70" cy="75" rx="${(53 * k).toFixed(1)}" ry="${(27 * k).toFixed(1)}" fill="none" stroke="${f[2]}" stroke-width=".9" stroke-dasharray="1.6 2.6" opacity=".7"/>`).join("")}
+  <g${lit(on)} fill="#fff" opacity="${lightOpacity(on)}">${[55, 65, 75, 85].map((x) => `<circle cx="${x}" cy="75" r="2.9" stroke="${f[2]}" stroke-width="1.1"/>`).join("")}</g>`);
+
 export const DEVICE_PICTURES = {
   echo: cylinderSvg,
   echo_studio: studioSvg,
@@ -563,11 +587,15 @@ export const DEVICE_PICTURES = {
   echo_show_small: displaySvg(false),
   homepod: meshTallSvg,
   homepod_mini: meshSmallSvg,
-  apple_tv: boxSvg,
+  streaming_box: boxSvg,
+  nest_mini: pebbleSvg,
 };
+// Values of the `picture` option, besides `auto`.
+export const PICTURE_NAMES = [...Object.keys(PICTURES), ...Object.keys(DEVICE_PICTURES)];
 
-// Model (device registry) → picture family: tolerant (case, spacing, generation suffix), Amazon and Apple devices
-// only (manufacturer, or the integration when the manufacturer is not set). Anything else keeps the generic picture.
+// Model (device registry) → picture: tolerant (case, spacing, generation suffix), for the devices of each maker below
+// (manufacturer, or for Amazon and Apple the integration when the manufacturer is not set). Anything else keeps the
+// generic picture of its device_class.
 export const AMAZON_MODELS = [
   [/echo\s*(show\s*(5|8)\b|spot)/i, "echo_show_small"],
   [/echo\s*show/i, "echo_show"],
@@ -581,15 +609,24 @@ export const AMAZON_MODELS = [
 export const APPLE_MODELS = [
   [/homepod\s*mini/i, "homepod_mini"],
   [/homepod/i, "homepod"],
-  [/apple\s*tv/i, "apple_tv"],
+  [/apple\s*tv/i, "streaming_box"],
 ];
+export const GOOGLE_MODELS = [[/^(google\s*)?(home|nest)\s*mini\b/i, "nest_mini"]];
+export const XIAOMI_MODELS = [[/^(xiaomi\s*)?mi\s*box/i, "streaming_box"]];
+export const YAMAHA_MODELS = [[/^rx-?v\d/i, "receiver"]];
 export const pictureFamily = (model, manufacturer, platform = "") => {
   const m = String(model || "").trim();
   if (!m) return "";
   const maker = String(manufacturer || "").toLowerCase();
   const amazon = maker ? maker.includes("amazon") : platform === "alexa_media";
   const apple = maker ? maker.includes("apple") : platform === "apple_tv";
-  const list = [...(amazon ? AMAZON_MODELS : []), ...(apple ? APPLE_MODELS : [])];
+  const list = [
+    ...(amazon ? AMAZON_MODELS : []),
+    ...(apple ? APPLE_MODELS : []),
+    ...(maker.includes("google") ? GOOGLE_MODELS : []),
+    ...(maker.includes("xiaomi") ? XIAOMI_MODELS : []),
+    ...(maker.includes("yamaha") ? YAMAHA_MODELS : []),
+  ];
   return list.find(([re]) => re.test(m))?.[1] || "";
 };
 

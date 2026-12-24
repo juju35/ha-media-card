@@ -249,6 +249,17 @@ extraEntity("switch.bedroom_philips_tv_screen_state", "philips_js", ptv, "screen
 extraEntity("binary_sensor.bedroom_philips_tv_recording_ongoing", "philips_js", ptv, "recording_ongoing", "on");
 extraEntity("binary_sensor.bedroom_philips_tv_new_recording_available", "philips_js", ptv, "recording_new", "off");
 
+// A streaming box seen by the Android TV Remote integration, which reports every device as a TV; its model tells.
+extra(
+  "media_player.guest_room_tv_box",
+  "androidtv_remote",
+  "TV box",
+  "playing",
+  PAUSE | PLAY | STOP | PREV | NEXT | VOLUME_SET | VOLUME_MUTE | VOLUME_STEP | TURN_ON | TURN_OFF | PLAY_MEDIA,
+  { device_class: "tv", app_name: "Movies", media_title: "Northern Lights", media_content_type: "movie", volume_level: 0.4 },
+  { manufacturer: "Xiaomi", model: "MIBOX3" },
+);
+
 // One player per drawn device family, playing with no artwork (the pictures and their animations).
 export const FAMILY_PLAYERS = {};
 for (const [family, platform, model, maker] of [
@@ -262,6 +273,7 @@ for (const [family, platform, model, maker] of [
   ["homepod", "apple_tv", "HomePod", "Apple"],
   ["homepod_mini", "apple_tv", "HomePod Mini", "Apple"],
   ["apple_tv", "apple_tv", "Apple TV 4K", "Apple"],
+  ["nest_mini", "cast", "Google Nest Mini", "Google Inc."],
 ]) {
   const id = `media_player.demo_${family}`;
   FAMILY_PLAYERS[family] = id;
@@ -270,7 +282,7 @@ for (const [family, platform, model, maker] of [
     platform,
     `Demo ${family.replace(/_/g, " ")}`,
     "playing",
-    platform === "alexa_media" ? ALEXA : family === "apple_tv" ? APPLE_TV : HOMEPOD,
+    platform === "alexa_media" ? ALEXA : family === "apple_tv" ? APPLE_TV : platform === "cast" ? FEATURES.cast : HOMEPOD,
     { media_title: "Evening Mix", media_artist: "Harbor FM", volume_level: 0.4 },
     { manufacturer: maker, model },
   );
