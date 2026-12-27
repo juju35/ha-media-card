@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import { NOW, QUEUE, devices, entities, states, withExtras } from "./mock-states.mjs";
 import { unchanged } from "./pixels.mjs";
 import { shots, gifs } from "./screenshot-list.mjs";
+import { mine } from "./shard.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -130,7 +131,7 @@ const browser = await chromium.launch({
   args: ["--disable-partial-raster"],
   ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
 });
-for (const s of shots) {
+for (const s of shots.filter(mine)) {
   const page = await openCard(browser, s);
   for (const sel of s.clicks || []) {
     // A mouse click (detail 1), not .click(): a keyboard-like click would move the focus and show its ring.
@@ -195,7 +196,7 @@ async function makeGif(browser, gif, { fps = 20, seconds = 3 } = {}) {
   keep(out, `${gif.file}.gif`);
 }
 
-for (const g of gifs) await makeGif(browser, g);
+for (const g of gifs.filter(mine)) await makeGif(browser, g);
 await browser.close();
 rmSync(work, { recursive: true });
 
