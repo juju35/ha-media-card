@@ -262,3 +262,20 @@ live("an Apple TV has its remote on its tile and in its full card, off too; a Ho
   });
   assert.deepEqual(seen, { at: "a-remote-media_player.atv", others: 0, sent: [["remote", "send_command", { entity_id: "remote.atv", command: "up" }]], folded: true, none: 0 });
 });
+
+live("the button of a tile is round and its icon in its middle, on a phone too", TAG, {}, async (page) => {
+  const seen = await page.evaluate(async () => {
+    const out = [];
+    for (const width of [800, 440, 360]) {
+      document.querySelector("#root").style.width = document.body.style.width = `${width}px`;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      for (const b of window.el.shadowRoot.querySelectorAll(".tile .act")) {
+        const [box, icon] = [b, b.querySelector("svg, ha-icon")].map((n) => n.getBoundingClientRect());
+        out.push([box.width, box.height, Math.abs(icon.x + icon.width / 2 - box.x - box.width / 2) < 1, Math.abs(icon.y + icon.height / 2 - box.y - box.height / 2) < 1].join());
+      }
+    }
+    return out;
+  });
+  assert.ok(seen.length >= 3);
+  assert.deepEqual([...new Set(seen)], ["40,40,true,true"]);
+});
