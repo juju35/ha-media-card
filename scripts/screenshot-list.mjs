@@ -6,6 +6,7 @@ import { FAMILY_PLAYERS, buffering, paused } from "./mock-states.mjs";
 const LIVING = "media_player.living_room";
 const ALL = ["rooms", "source", "queue", "favorites"];
 const PLAYERS = [LIVING, "media_player.lounge", "media_player.spotify", "media_player.office"];
+const OVERVIEW = ["media_player.lounge", "media_player.office", "media_player.tv", "media_player.home_cinema", "media_player.bedroom"];
 const pair = (file, rest) => [
   { file, theme: "light", ...rest },
   { file: `${file}-dark`, theme: "dark", ...rest },
@@ -32,6 +33,11 @@ export const shots = [
   ...pair("card-sonos", { type: "media-card", width: 460, config: { entity: "media_player.lounge", collapsed: ["queue"] } }),
   ...pair("card-receiver", { type: "media-card", width: 460, config: { entity: "media_player.home_cinema", collapsed: [] } }),
   ...pair("card-ungroup", { type: "media-card", width: 460, config: { entity: LIVING }, clicks: ['[data-action="ungroup_all"]'] }),
+  // The overview: its tiles, a player unfolded, its plain header, a single player.
+  ...pair("overview-tiles", { type: "media-overview-card", width: 460, config: { entities: OVERVIEW } }),
+  ...pair("overview-open", { type: "media-overview-card", width: 460, config: { entities: OVERVIEW }, clicks: ['[data-k="o-media_player.home_cinema"]'] }),
+  ...pair("overview-plain", { type: "media-overview-card", width: 460, config: { entities: OVERVIEW, illustration: false } }),
+  ...pair("overview-single", { type: "media-overview-card", width: 460, config: { area: "lounge", entities: ["media_player.lounge"] } }),
   ...pair("mini-card", { type: "media-mini-card", width: 380, config: { entity: LIVING } }),
   // The room of the header.
   ...pair("mini-card-room-kitchen", { type: "media-mini-card", width: 380, config: { entity: "media_player.lounge", room_type: "kitchen" } }),

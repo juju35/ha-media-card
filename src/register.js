@@ -4,6 +4,7 @@
 import { pickerDefine } from "./card-picker.js";
 import { VERSION } from "./core.js";
 import { MediaCard, MediaMiniCard } from "./cards.js";
+import { MediaOverviewCard, MediaOverviewCardEditor } from "./overview-card.js";
 import { MediaCardEditor, MediaMiniCardEditor } from "./visual-editors.js";
 
 export const define = (name, cls) => {
@@ -11,6 +12,8 @@ export const define = (name, cls) => {
 };
 define("media-card", MediaCard);
 define("media-mini-card", MediaMiniCard);
+define("media-overview-card", MediaOverviewCard);
+define("media-overview-card-editor", MediaOverviewCardEditor);
 define("media-card-editor", MediaCardEditor);
 define("media-mini-card-editor", MediaMiniCardEditor);
 
@@ -25,6 +28,11 @@ for (const card of [
     type: "media-mini-card",
     name: "Media Mini Card",
     description: "Compact media player: artwork, track, play / pause, next and volume.",
+  },
+  {
+    type: "media-overview-card",
+    name: "Media Overview",
+    description: "The players of a room or of the home, one tile each: what plays large with its artwork and its buttons, the others small, unfolded into their full card.",
   },
 ]) {
   if (!window.customCards.some((c) => c.type === card.type)) window.customCards.push({ ...card, preview: true, documentationURL: "https://github.com/juju35/ha-media-card" });

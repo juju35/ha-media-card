@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.14.0 - 2026-12-29
+
+### Features
+- **Media Overview** (`custom:media-overview-card`): the players of a room (`area`), of a list (`entities`) or of the whole home. What plays takes the whole row, with its artwork, its track, its progress and its buttons; the others are small tiles. A tap on a tile unfolds the full card under its row.
+- Its header is illustrated like the other cards' (`illustration: false` for the plain one), with how many players play, and **Pause all** when several do.
+- A room with a **single player** gets that player's own header, with its buttons and its progress, rather than a list of one.
+- Its visual editor lists the players: drag them in the order you want, tap a picture to choose another one, hide one with its eye.
+- The page never jumps: a card unfolds under the row of its tile, and the tiles keep their places for a minute after they moved or the card was touched.
+
 ## 1.13.0 - 2026-12-24
 
 ### Features

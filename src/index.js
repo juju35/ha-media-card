@@ -12,4 +12,7 @@ import "./helpers.js";
 import "./styles.js";
 import "./cards.js";
 import "./visual-editors.js";
+import "./overview-base.js";
+import "./overview-editor.js";
+import "./overview-card.js";
 import "./register.js";

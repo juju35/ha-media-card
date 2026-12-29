@@ -651,8 +651,8 @@ export class MediaBase extends HTMLElement {
     return mcRoomType(this._config, h?.areas?.[entry?.area_id ?? h?.devices?.[entry?.device_id]?.area_id]);
   }
 
-  // The banner: the player's device in its room, the title on its wall (`text`).
-  _banner(id, s, text) {
+  // The picture of the header: the player's device in its room.
+  _scene(id, s) {
     const st = s?.state;
     const kind = s ? kindFor(this._hass, this._config, id, s) : "speaker";
     const family = s ? familyOf(this._hass, this._config, id) : "";
@@ -661,7 +661,13 @@ export class MediaBase extends HTMLElement {
     const screen = st === "playing" || st === "buffering" ? "play" : st === "paused" ? "pause" : st === "on" || st === "idle" ? "lit" : "off";
     const night = isNight(this._hass, this._config);
     const room = this._room(id);
-    const scene = bannerScene({ room, night, state: { kind, family, screen, on }, draw: (k) => playerScene(k, { kind, family, screen, room, device: draw(on, FINISH.dark) }) });
+    return bannerScene({ room, night, state: { kind, family, screen, on }, draw: (k) => playerScene(k, { kind, family, screen, room, device: draw(on, FINISH.dark) }) });
+  }
+
+  // The banner: that picture, the title on its wall (`text`).
+  _banner(id, s, text) {
+    const night = isNight(this._hass, this._config);
+    const scene = this._scene(id, s);
     return `<div class="banner${night ? " night" : ""}">${scene}<div class="mc-floor" aria-hidden="true"></div><div class="htext">${text}</div>${this._zoomButton()}</div>`;
   }
 
