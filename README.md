@@ -75,6 +75,26 @@ The cards work on top of the integrations you already use, and draw only what ea
 - Light and dark themes, English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, European Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 - Single file, no external dependency
 
+### Media Overview
+
+`custom:media-overview-card` — The players of `entities`, else of `area`, else of the whole home, one tile each.
+
+- **On a tile**: a player that plays takes the whole row, with its artwork, its track, its place in it to drag and its previous / pause / next buttons; the others are small, drawn as their device; a tap on the rest unfolds the **full card** under the header, folded back by its cross, Escape, a second tap or a click elsewhere; a long press opens the device's dialog
+- **Illustrated header**, like the other cards': the player that plays, on its shelf in its room, how many play, and **Pause all** when several do; `illustration: false` for the plain header
+- **A group of speakers** has its buttons and its track on its leader; the others say who they play with
+- **A single device** gets a header of its own, with its buttons, rather than a list of one
+- **Its visual editor** lists the devices: drag them in the order you want (or move them with ↑ and ↓), tap a picture to choose another one, hide one with its eye
+
+| Overview | Unfolded |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-tiles.png" alt="The overview" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-open.png" alt="A device unfolded" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-tiles-dark.png" alt="The overview, dark theme" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-open-dark.png" alt="A device unfolded, dark theme" width="400"> |
+
+| `illustration: false` | A single device |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-plain.png" alt="The overview without its picture" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-single.png" alt="A single device" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-plain-dark.png" alt="The overview without its picture, dark theme" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/overview-single-dark.png" alt="A single device, dark theme" width="400"> |
+
 ## Supported integrations
 
 Any `media_player` entity works: the card reads what the player supports. These integrations get more:
@@ -440,6 +460,35 @@ pictures:
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-tv-box.png" alt="mini card, TV box" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-picture.png" alt="mini card with a chosen picture" width="380"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-tv-box-dark.png" alt="mini card, TV box dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-media-card/main/screenshots/mini-card-picture-dark.png" alt="mini card with a chosen picture dark" width="380"> |
+
+### Media Overview options
+
+```yaml
+type: custom:media-overview-card
+area: living_room
+
+# The players of a list, in its order
+type: custom:media-overview-card
+title: Music
+entities:
+  - media_player.living_room
+  - entity: media_player.kitchen
+    name: Kitchen
+    picture: homepod_mini
+```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `area` | string | the whole home | The room whose devices are shown |
+| `entities` | list | the ones found | The devices shown, in this order. An item is an entity id, or an object with `entity` and its options, which its unfolded card then has too: `name`, `hidden: true` (kept in the list, not shown), `picture`, `collapsed`, `favorites`, `entities` (its rooms)… |
+| `exclude` | list | | Devices left out of the ones found (YAML only) |
+| `title` | string | the room's name | Card title |
+| `sort` | string | `state`, or `config` with `entities` | `state` (what plays first), `config` (the order of the list) or `name` |
+| `columns` | number | `2` | Tiles in a row, 1 to 4; one on a very narrow card |
+| `illustration` | boolean | `true` | The illustrated header (`false`: the plain header) |
+| `illustration_theme` | string | `auto` | `auto` (night with a dark theme), `day` or `night` |
+| `room_type` | string | `auto` | The room of the header, as on the other cards |
+| `language` | string | Home Assistant's | The card's language |
 
 ## Screenshots
 

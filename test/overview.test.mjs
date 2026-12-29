@@ -1,0 +1,163 @@
+// The overview in a real page: which devices and in which order, its header, its buttons, the unfolded card, no redraw
+// for nothing, a single device, and the editor. Needs Chromium (`npx playwright install chromium`).
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import { source } from "./source.mjs";
+
+let browser = null;
+try {
+  const { chromium } = await import("playwright");
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+} catch {}
+after(() => browser?.close());
+
+const TAG = "media-overview-card";
+const state = (id, value, name, attributes = {}, min = 60) => {
+  const at = new Date(Date.now() - min * 60000).toISOString();
+  return [id, { entity_id: id, state: value, attributes: { friendly_name: name, ...attributes }, last_changed: at, last_updated: at }];
+};
+const PLAYS = { supported_features: 16384 + 1 + 2 + 16 + 32 };
+const STATES = [
+  state("media_player.lounge", "playing", "Lounge", { ...PLAYS, media_title: "Night drive", media_artist: "The Lights", media_duration: 200, media_position: 50, media_position_updated_at: new Date().toISOString() }),
+  state("media_player.kitchen", "playing", "Kitchen", { ...PLAYS, media_title: "Morning news" }),
+  state("media_player.tv", "off", "TV", { device_class: "tv", supported_features: 128 }),
+];
+const ENTITIES = { "media_player.lounge": ["living"], "media_player.kitchen": ["hall"], "media_player.tv": ["living"] };
+const home = () => ({
+  states: Object.fromEntries(STATES),
+  entities: Object.fromEntries(Object.entries(ENTITIES).map(([id, [area, device]]) => [id, { entity_id: id, area_id: area, device_id: device ?? id, platform: "test" }])),
+  devices: {},
+  areas: { living: { area_id: "living", name: "Living room" }, hall: { area_id: "hall", name: "Hall" } },
+  language: "en",
+  locale: { language: "en" },
+  themes: { darkMode: false },
+  config: { unit_system: { temperature: "°C" } },
+});
+
+const live = (name, tag, config, run) =>
+  test(name, { skip: !browser && "no Chromium" }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1000, height: 1600 } });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.setContent('<div id="root" style="width: 440px"></div>');
+    await page.evaluate(() => customElements.define("ha-card", class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: block }</style><slot></slot>";
+      }
+    }));
+    await page.addScriptTag({ content: source });
+    await page.evaluate(([t, c, hass]) => {
+      Object.assign(window, { calls: [], sent: [] });
+      Object.assign(hass, { callService: async (...a) => void window.calls.push(a), callWS: async () => ({}), callApi: async () => [] });
+      const el = document.createElement(t);
+      window.el = el;
+      el.addEventListener("config-changed", (ev) => window.sent.push(ev.detail.config));
+      el.setConfig({ type: `custom:${t}`, ...c });
+      document.querySelector("#root").append(el);
+      el.hass = hass;
+    }, [tag, config, home()]);
+    try {
+      await run(page);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+const ids = (page) => page.evaluate(() => window.el._items.map((x) => x.id));
+const calls = (page) => page.evaluate(() => window.calls.splice(0));
+
+live("the devices found, what is active first, an illustrated header unless told otherwise", TAG, {}, async (page) => {
+  assert.deepEqual(await ids(page), ["media_player.kitchen", "media_player.lounge", "media_player.tv"]);
+  assert.equal(await page.locator(".banner").count(), 1);
+  assert.equal(await page.locator(".tile").count(), 3);
+  assert.equal(await page.locator(".pill").first().innerText(), "2 playing");
+});
+
+live("the order of the list, names of their own, hidden and unknown ones left out", TAG, { illustration: false, entities: [{ entity: "media_player.tv", name: "Mine <b>", picture: "tv" }, "media_player.nowhere", { entity: "media_player.kitchen", hidden: true }, "media_player.lounge"] }, async (page) => {
+  assert.deepEqual(await ids(page), ["media_player.tv", "media_player.lounge"]);
+  assert.equal(await page.locator(".banner").count(), 0);
+  assert.equal(await page.locator(".txt b").first().innerText(), "Mine <b>");
+});
+
+live("its buttons act without unfolding anything", TAG, { illustration: false }, async (page) => {
+  const button = (id, act) => page.locator(`.tile[data-id="${id}"] [data-act="${act}"]`);
+  await button("media_player.lounge", "next").click();
+  assert.deepEqual(await calls(page), [["media_player", "media_next_track", { entity_id: "media_player.lounge" }]]);
+  await button("media_player.tv", "on").click();
+  assert.deepEqual(await calls(page), [["media_player", "turn_on", { entity_id: "media_player.tv" }]]);
+  await page.locator('.plain [data-act="pause"]').click();
+  assert.deepEqual(await calls(page), [["media_player", "media_pause", { entity_id: ["media_player.kitchen", "media_player.lounge"] }]]);
+  // The track goes on between two updates, and is sought once the bar is released.
+  const width = () => page.locator('.tile[data-id="media_player.lounge"] .bar i').evaluate((i) => i.getBoundingClientRect().width);
+  const before = await width();
+  await page.waitForTimeout(2300);
+  assert.ok((await width()) > before);
+  const bar = await page.locator('.tile[data-id="media_player.lounge"] .bar').boundingBox();
+  await page.mouse.move(bar.x + bar.width * 0.3, bar.y + 4);
+  await page.mouse.down();
+  await page.mouse.move(bar.x + bar.width * 0.75, bar.y + 4, { steps: 5 });
+  assert.deepEqual(await calls(page), []);
+  await page.mouse.up();
+  assert.deepEqual(await calls(page), [["media_player", "media_seek", { entity_id: "media_player.lounge", seek_position: 150 }]]);
+  assert.equal(await page.locator(".ovpanel").count(), 0);
+});
+
+live("a tap unfolds the full card, kept through the updates; the cross, Escape or a click elsewhere folds it back", TAG, {}, async (page) => {
+  const hit = page.locator(".tile .hit").nth(1);
+  await hit.click();
+  const kept = await page.evaluate(() => {
+    const card = window.el.shadowRoot.querySelector(".ovpanel > *");
+    window.el.hass = { ...window.el.hass };
+    return card === window.el.shadowRoot.querySelector(".ovpanel > *") && card.localName;
+  });
+  assert.equal(kept, "media-card");
+  await page.locator(".ovclose").click();
+  assert.equal(await page.locator(".ovpanel").count(), 0);
+  await hit.press("Enter");
+  assert.equal(await page.locator(".ovpanel").count(), 1);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".ovpanel").count(), 0);
+  await hit.click();
+  await page.mouse.click(900, 1500);
+  assert.equal(await page.locator(".ovpanel").count(), 0);
+});
+
+live("nothing is drawn again when nothing shown has changed", TAG, {}, async (page) => {
+  const drawn = await page.evaluate(() => {
+    let n = 0;
+    const draw = window.el._draw;
+    window.el._draw = (...a) => {
+      n++;
+      return draw.apply(window.el, a);
+    };
+    for (let i = 0; i < 5; i++) window.el.hass = { ...window.el.hass };
+    return n;
+  });
+  assert.equal(drawn, 0);
+});
+
+live("a single device is the card itself, unfolded under its own header", TAG, { entities: ["media_player.tv"] }, async (page) => {
+  assert.equal(await page.locator(".tile").count(), 0);
+  assert.equal(await page.locator(".title").first().innerText(), "TV");
+  await page.locator(".hit").click({ position: { x: 20, y: 20 } });
+  assert.equal(await page.locator(".ovpanel").count(), 1);
+});
+
+live("none: says so", TAG, { area: "nowhere" }, async (page) => {
+  assert.equal(await page.locator(".none").innerText(), "No media player found.");
+});
+
+live("the editor: another picture, the order, hidden, then automatic again", `${TAG}-editor`, {}, async (page) => {
+  const last = () => page.evaluate(() => window.sent.at(-1).entities);
+  assert.equal(await page.locator(".txt b").first().innerText(), STATES.find(([id]) => id === ["media_player.kitchen", "media_player.lounge", "media_player.tv"][0])[1].attributes.friendly_name);
+  await page.locator('[data-act="pick"]').first().click();
+  await page.locator('[data-value="receiver"]').first().click();
+  assert.deepEqual((await last())[0], { entity: ["media_player.kitchen", "media_player.lounge", "media_player.tv"][0], picture: "receiver" });
+  await page.locator(".grip").first().press("ArrowDown");
+  assert.equal((await last())[1].entity, ["media_player.kitchen", "media_player.lounge", "media_player.tv"][0]);
+  await page.locator('[data-act="eye"]').first().click();
+  assert.equal((await last())[0].hidden, true);
+  await page.locator(".reset").click();
+  assert.equal(await last(), undefined);
+});

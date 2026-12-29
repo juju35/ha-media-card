@@ -54,7 +54,8 @@ export const BASE_STYLE = `
   .backdrop-art { position: absolute; inset: -40px; z-index: -1; background-size: cover; background-position: center;
                   filter: blur(36px) saturate(1.5); opacity: .55; pointer-events: none; }
   .backdrop-art::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--card-background-color, #fff) 58%, transparent); }
-  .header { display: flex; align-items: center; gap: 10px; padding: 12px 12px 0; }
+  /* Unfolded in the overview, whose close button stands at the end of the header; alone there, the overview is its header. */
+  .header { display: var(--ov-head, flex); align-items: center; gap: 10px; padding: 12px calc(12px + var(--ov-close, 0px)) 0 12px; }
   .type-icon { position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none;
                --mc-tint: var(--c, var(--mc-accent)); background: color-mix(in srgb, var(--mc-tint) 16%, transparent); transition: background-color .3s ease; }
   .type-icon .icon { width: 24px; height: 24px; fill: color-mix(in srgb, var(--mc-tint) 60%, var(--primary-text-color)); transition: fill .3s ease; }
