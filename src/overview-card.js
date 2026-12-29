@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 import { MC_ROOM_TYPES } from "./scene-rooms.js";
 import { F, ICONS } from "./core.js";
-import { ACCENTS, DEVICE_PICTURES, FINISH, PICTURES, PICTURE_NAMES, SCENE_STYLE, artOf, duration, esc, familyOf, groupOf, has, iconClass, idleSession, isActive, isOff, isPlaying, kindFor, nameOf, offline, platformOf, position, svgIcon, t } from "./helpers.js";
+import { ACCENTS, DEVICE_PICTURES, FINISH, PICTURES, PICTURE_NAMES, SCENE_STYLE, artOf, duration, esc, familyOf, groupOf, has, iconClass, idleSession, isActive, isOff, isPlaying, kindFor, nameOf, offline, platformOf, position, remoteOf, svgIcon, t } from "./helpers.js";
 import { fitScene } from "./scene-banner.js";
 import { PICTURE_LABELS } from "./visual-editors.js";
 import { OvCard } from "./overview-base.js";
@@ -82,6 +82,9 @@ export class MediaOverviewCard extends OvCard {
       } else if (s.state === "on" && has(s, F.TURN_OFF)) actions.push(button("off", "power", { on: true }));
       else if (has(s, F.PLAY)) actions.push(button("play", "play"));
     }
+    // What has a screen has its remote, a tap away: in its full card.
+    const rid = this._remoteOf(conf);
+    if (rid && !offline(card._s(rid))) actions.push(button("remote", "remote"));
     return {
       id,
       conf,
@@ -103,6 +106,13 @@ export class MediaOverviewCard extends OvCard {
       // The bar goes on by itself between two updates (`_tick`): drawn again only for another track or another place in it.
       bar: length && at !== null ? { level: at / length, slide: has(s, F.SEEK) ? this._t("seek") : "", key: [length, s.attributes.media_position, s.attributes.media_position_updated_at, playing] } : null,
     };
+  }
+
+  // The remote of a player with a screen, unless told otherwise (`show_remote: false`, of the card or of the player).
+  _remoteOf(conf) {
+    const id = conf.entity;
+    if ((conf.show_remote ?? this._config.show_remote) === false || kindFor(this._hass, conf, id, this._hass.states[id]) === "speaker") return null;
+    return remoteOf(this._hass, id);
   }
 
   _summary(items) {
@@ -159,6 +169,7 @@ export class MediaOverviewCard extends OvCard {
   }
 
   _act(x, k) {
+    if (k === "remote") return this._unfold(this._opened === x.id ? null : x.id);
     this._call("media_player", SERVICES[k], { entity_id: x.id });
   }
 
@@ -176,7 +187,7 @@ export class MediaOverviewCard extends OvCard {
 
   _full({ conf }) {
     const { name, ...rest } = conf;
-    return name ? { ...rest, title: name } : rest;
+    return { ...(this._remoteOf(conf) ? { show_remote: true } : {}), ...rest, ...(name ? { title: name } : {}) };
   }
 }
 

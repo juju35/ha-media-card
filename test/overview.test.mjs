@@ -227,3 +227,38 @@ live("the editor configures the card it draws with once, not at each update", `$
   });
   assert.equal(times, 0);
 });
+
+live("an Apple TV has its remote on its tile and in its full card, off too; a HomePod has none", TAG, { illustration: false }, async (page) => {
+  const seen = await page.evaluate(async () => {
+    const h = window.el.hass;
+    const states = { ...h.states };
+    const entities = { ...h.entities };
+    const add = (id, state, name, device_id, attributes = {}) => {
+      states[id] = { entity_id: id, state, attributes: { friendly_name: name, ...attributes }, last_changed: new Date().toISOString() };
+      entities[id] = { entity_id: id, platform: "apple_tv", device_id };
+    };
+    add("media_player.atv", "off", "Apple TV", "atv", { source_list: ["TV"], supported_features: 128 + 256 });
+    add("remote.atv", "on", "Apple TV", "atv");
+    add("media_player.pod", "off", "HomePod", "pod", { supported_features: 128 + 256 });
+    add("remote.pod", "on", "HomePod", "pod");
+    const wait = () => new Promise((r) => setTimeout(r, 100));
+    const show = async (config) => {
+      window.el.setConfig({ type: "custom:media-overview-card", illustration: false, entities: ["media_player.atv", "media_player.pod"], ...config });
+      window.el.hass = { ...h, states, entities };
+      await wait();
+      return [...window.el.shadowRoot.querySelectorAll('[data-act="remote"]')];
+    };
+    const [button, ...others] = await show({});
+    const at = button.dataset.k;
+    button.click();
+    await wait();
+    const full = window.el.shadowRoot.querySelector("media-card").shadowRoot;
+    window.calls.splice(0);
+    full.querySelector('[data-action="remote"][data-value="up"]').click();
+    const sent = window.calls.splice(0);
+    window.el.shadowRoot.querySelector('[data-act="remote"]').click();
+    await wait();
+    return { at, others: others.length, sent: sent.map((c) => c.slice(0, 3)), folded: !window.el.shadowRoot.querySelector("media-card"), none: (await show({ show_remote: false })).length };
+  });
+  assert.deepEqual(seen, { at: "a-remote-media_player.atv", others: 0, sent: [["remote", "send_command", { entity_id: "remote.atv", command: "up" }]], folded: true, none: 0 });
+});
