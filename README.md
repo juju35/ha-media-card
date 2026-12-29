@@ -248,7 +248,7 @@ language: fr
 | `only_playing` | both | `false` | With `players`: only the players that are playing (or buffering); the others are summed up in one line at the bottom, which shows them on click. When none plays, the one that changed last is shown |
 | `include_paused` | both | `false` | With `only_playing`: paused players count as playing |
 | `hide_when_idle` | both | `false` | Hide the whole card while nothing is playing nor paused: the player (or the one shown from the rooms), or every player of `players`. It shows again as soon as one plays; it stays visible while the dashboard is edited |
-| `show_remote` | both | `false` | Apple TV, Philips TV and Android / Google TV (Android TV Remote): a remote section (direction pad, select, menu, home, play / pause) sent to the device's `remote` entity; on the mini card, a remote button in the compact view opens it in a popup (and the detailed view keeps the section) |
+| `show_remote` | both | `false` | Apple TV, Philips TV and Android / Google TV (Android TV Remote): a remote section (direction pad, select, menu, home, play / pause) sent to the device's `remote` entity; on the mini card, a remote button in the compact view opens it in a popup (and the detailed view keeps the section). The overview has it by itself |
 | `hide_idle_sessions` | both | `true` | Jellyfin: leave the sessions with nothing playing out of `players` (named in the line at the bottom) and of the rooms |
 | `title` | both | Player name | Card title |
 | `illustration` | both | `true` | Illustrated header: the player's drawn device, large, in its room, the title on its wall and the state in the icon's colour and the subtitle; `false` keeps the classic header (icon, title, state chip) |
@@ -488,6 +488,7 @@ entities:
 | `illustration` | boolean | `true` | The illustrated header (`false`: the plain header) |
 | `illustration_theme` | string | `auto` | `auto` (night with a dark theme), `day` or `night` |
 | `room_type` | string | `auto` | The room of the header, as on the other cards |
+| `show_remote` | boolean | `true` | A remote button on the tile of an Apple TV, a Philips TV or an Android TV, which unfolds it with its remote; for one player, in its item of `entities` |
 | `language` | string | Home Assistant's | The card's language |
 
 ## Screenshots

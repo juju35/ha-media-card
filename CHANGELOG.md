@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.1 - 2026-12-29
+
+### Fixes
+- **The remote in the overview**: an Apple TV, a Philips TV or an Android TV has a remote button on its tile, which unfolds it with its remote. It was nowhere to be found there, unless written in YAML. `show_remote: false` leaves it out; a HomePod has none.
+
 ## 1.14.0 - 2026-12-29
 
 ### Features
