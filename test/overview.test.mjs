@@ -337,12 +337,12 @@ const moving = (page) =>
     return roots.map((root) => root.getAnimations().length);
   });
 
-live("something moves without `reduce_motion`", TAG, {}, async (page) => {
+live("something moves without `animations: false`", TAG, {}, async (page) => {
   await page.locator('[data-k="o-media_player.lounge"]').click();
   assert.ok((await moving(page))[1] > 0);
 });
 
-live("`reduce_motion` stops the overview and the card it unfolds", TAG, { reduce_motion: true }, async (page) => {
+live("`animations: false` stops the overview and the card it unfolds", TAG, { animations: false }, async (page) => {
   await page.locator('[data-k="o-media_player.lounge"]').click();
   assert.deepEqual(await moving(page), [0, 0]);
   assert.equal(await page.locator("media-card .progress").count(), 1);

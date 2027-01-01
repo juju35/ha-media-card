@@ -18,7 +18,7 @@ export default {
   illustration: "Κινούμενη εικονογράφηση", illustration_theme: "Θέμα εικονογράφησης", theme_auto: "Αυτόματο (ακολουθεί το θέμα)", theme_day: "Ημέρα", theme_night: "Νύχτα",
   room_type: "Τύπος δωματίου", room_type_helper: "Χρώμα τοίχου, έπιπλα και δάπεδο της εικόνας· αυτόματο: από το όνομα ή το εικονίδιο της περιοχής",
   room_auto: "Αυτόματο", room_none: "Ουδέτερο", room_living: "Σαλόνι", room_bedroom: "Υπνοδωμάτιο", room_kids: "Παιδικό δωμάτιο", room_kitchen: "Κουζίνα", room_dining: "Τραπεζαρία", room_office: "Γραφείο", room_loggia: "Λότζια", room_nursery: "Βρεφικό δωμάτιο", room_teen: "Εφηβικό δωμάτιο", room_guest: "Ξενώνας", room_cinema: "Οικιακός κινηματογράφος", room_games: "Αίθουσα παιχνιδιών", room_veranda: "Χειμερινός κήπος",
-  reduce_motion: "Μείωση κινήσεων", title_overflow: "Μεγάλοι τίτλοι", overflow_ellipsis: "Περικοπή με αποσιωπητικά", overflow_wrap: "Σε πολλές γραμμές", overflow_scroll: "Κύλιση", title_lines: "Γραμμές κατά την αναδίπλωση", title_lines_helper: "Μέγιστος αριθμός γραμμών κατά την αναδίπλωση (0: χωρίς όριο)",
+  animations: "Κινούμενα σχέδια", title_overflow: "Μεγάλοι τίτλοι", overflow_ellipsis: "Περικοπή με αποσιωπητικά", overflow_wrap: "Σε πολλές γραμμές", overflow_scroll: "Κύλιση", title_lines: "Γραμμές κατά την αναδίπλωση", title_lines_helper: "Μέγιστος αριθμός γραμμών κατά την αναδίπλωση (0: χωρίς όριο)",
   picture: "Εικόνα συσκευής", picture_auto: "Αυτόματα (ανάλογα με τη συσκευή)", picture_speaker: "Ηχείο", picture_tv: "Τηλεόραση", picture_receiver: "Ραδιοενισχυτής", picture_streaming_box: "Συσκευή streaming", picture_helper: "Για τη συσκευή αναπαραγωγής αυτής της κάρτας· για περισσότερες, χρησιμοποιήστε «pictures» στο YAML",
   ov_close: "Σύμπτυξη",
   ov_items: "Σειρά και εικόνες",

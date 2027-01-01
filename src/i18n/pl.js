@@ -18,7 +18,7 @@ export default {
   illustration: "Animowana ilustracja", illustration_theme: "Motyw ilustracji", theme_auto: "Automatycznie (według motywu)", theme_day: "Dzień", theme_night: "Noc",
   room_type: "Typ pomieszczenia", room_type_helper: "Kolor ścian, meble i podłoga obrazu; automatycznie: z nazwy lub ikony obszaru",
   room_auto: "Automatycznie", room_none: "Neutralne", room_living: "Salon", room_bedroom: "Sypialnia", room_kids: "Pokój dziecięcy", room_kitchen: "Kuchnia", room_dining: "Jadalnia", room_office: "Biuro", room_loggia: "Loggia", room_nursery: "Pokój niemowlęcia", room_teen: "Pokój nastolatka", room_guest: "Pokój gościnny", room_cinema: "Kino domowe", room_games: "Pokój gier", room_veranda: "Weranda",
-  reduce_motion: "Ogranicz animacje", title_overflow: "Długie tytuły", overflow_ellipsis: "Przytnij wielokropkiem", overflow_wrap: "Zawijaj w kilku wierszach", overflow_scroll: "Przewijanie", title_lines: "Wiersze przy zawijaniu", title_lines_helper: "Maksymalna liczba wierszy przy zawijaniu (0: bez limitu)",
+  animations: "Animacje", title_overflow: "Długie tytuły", overflow_ellipsis: "Przytnij wielokropkiem", overflow_wrap: "Zawijaj w kilku wierszach", overflow_scroll: "Przewijanie", title_lines: "Wiersze przy zawijaniu", title_lines_helper: "Maksymalna liczba wierszy przy zawijaniu (0: bez limitu)",
   picture: "Obraz urządzenia", picture_auto: "Automatycznie (według urządzenia)", picture_speaker: "Głośnik", picture_tv: "Telewizor", picture_receiver: "Amplituner", picture_streaming_box: "Przystawka multimedialna", picture_helper: "Dla odtwarzacza tej karty; przy kilku odtwarzaczach użyj „pictures” w YAML",
   ov_close: "Zwiń",
   ov_items: "Kolejność i obrazki",

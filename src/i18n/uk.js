@@ -18,7 +18,7 @@ export default {
   illustration: "Анімована ілюстрація", illustration_theme: "Тема ілюстрації", theme_auto: "Автоматично (за темою)", theme_day: "День", theme_night: "Ніч",
   room_type: "Тип кімнати", room_type_helper: "Колір стін, меблі та підлога зображення; автоматично: за назвою або значком зони",
   room_auto: "Автоматично", room_none: "Нейтральний фон", room_living: "Вітальня", room_bedroom: "Спальня", room_kids: "Дитяча", room_kitchen: "Кухня", room_dining: "Їдальня", room_office: "Кабінет", room_loggia: "Лоджія", room_nursery: "Кімната немовляти", room_teen: "Кімната підлітка", room_guest: "Гостьова кімната", room_cinema: "Домашній кінотеатр", room_games: "Ігрова кімната", room_veranda: "Веранда",
-  reduce_motion: "Зменшити анімацію", title_overflow: "Довгі назви", overflow_ellipsis: "Обрізати трикрапкою", overflow_wrap: "На кілька рядків", overflow_scroll: "Прокручування", title_lines: "Рядки при перенесенні", title_lines_helper: "Максимальна кількість рядків при перенесенні (0: без обмеження)",
+  animations: "Анімації", title_overflow: "Довгі назви", overflow_ellipsis: "Обрізати трикрапкою", overflow_wrap: "На кілька рядків", overflow_scroll: "Прокручування", title_lines: "Рядки при перенесенні", title_lines_helper: "Максимальна кількість рядків при перенесенні (0: без обмеження)",
   picture: "Зображення пристрою", picture_auto: "Автоматично (за пристроєм)", picture_speaker: "Колонка", picture_tv: "Телевізор", picture_receiver: "Ресивер", picture_streaming_box: "Медіаприставка", picture_helper: "Для плеєра цієї картки; для кількох плеєрів використовуйте «pictures» у YAML",
   ov_close: "Згорнути",
   ov_items: "Порядок і малюнки",

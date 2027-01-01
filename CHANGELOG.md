@@ -3,7 +3,7 @@
 ## 1.17.0 - 2027-01-01
 
 ### Features
-- **`reduce_motion`**: stops the animations, the transitions and the scrolling texts of one card, and keeps its states, its progress and its buttons. On the full card, the mini card and the overview (with the card it unfolds), in YAML and in their visual editors. Off by default; the system's reduced motion setting still stops them everywhere.
+- **`animations: false`**: stops the animations, the transitions and the scrolling texts of one card, and keeps its states, its progress and its buttons. On the full card, the mini card and the overview (with the card it unfolds), in YAML and in their visual editors. Nothing changes without it, and the system's reduced motion setting still stops them everywhere.
 
 ### Fixes
 - **Overview**: with reduced motion, the page goes straight to a card unfolded below the screen instead of gliding to it.

@@ -18,7 +18,7 @@ export default {
   illustration: "Анимирана илустрација", illustration_theme: "Тема илустрације", theme_auto: "Аутоматски (прати тему)", theme_day: "Дан", theme_night: "Ноћ",
   room_type: "Врста просторије", room_type_helper: "Боја зида, намештај и под слике; аутоматски: према имену или икони области",
   room_auto: "Аутоматски", room_none: "Неутрално", room_living: "Дневна соба", room_bedroom: "Спаваћа соба", room_kids: "Дечја соба", room_kitchen: "Кухиња", room_dining: "Трпезарија", room_office: "Канцеларија", room_loggia: "Лођа", room_nursery: "Беба соба", room_teen: "Соба тинејџера", room_guest: "Гостинска соба", room_cinema: "Кућни биоскоп", room_games: "Соба за игру", room_veranda: "Веранда",
-  reduce_motion: "Смањи анимације", title_overflow: "Дуги наслови", overflow_ellipsis: "Скрати тротачком", overflow_wrap: "У више редова", overflow_scroll: "Клизање", title_lines: "Редови при преламању", title_lines_helper: "Највећи број редова при преламању (0: без ограничења)",
+  animations: "Анимације", title_overflow: "Дуги наслови", overflow_ellipsis: "Скрати тротачком", overflow_wrap: "У више редова", overflow_scroll: "Клизање", title_lines: "Редови при преламању", title_lines_helper: "Највећи број редова при преламању (0: без ограничења)",
   picture: "Слика уређаја", picture_auto: "Аутоматски (према уређају)", picture_speaker: "Звучник", picture_tv: "Телевизор", picture_receiver: "Ресивер", picture_streaming_box: "Мултимедијални бокс", picture_helper: "За плејер ове картице; за више плејера користите „pictures“ у YAML-у",
   ov_close: "Склопи",
   ov_items: "Редослед и слике",

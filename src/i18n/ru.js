@@ -18,7 +18,7 @@ export default {
   illustration: "Анимированная иллюстрация", illustration_theme: "Тема иллюстрации", theme_auto: "Автоматически (по теме)", theme_day: "День", theme_night: "Ночь",
   room_type: "Тип комнаты", room_type_helper: "Цвет стен, мебель и пол изображения; автоматически: по названию или значку зоны",
   room_auto: "Автоматически", room_none: "Нейтральный фон", room_living: "Гостиная", room_bedroom: "Спальня", room_kids: "Детская", room_kitchen: "Кухня", room_dining: "Столовая", room_office: "Кабинет", room_loggia: "Лоджия", room_nursery: "Комната малыша", room_teen: "Комната подростка", room_guest: "Гостевая комната", room_cinema: "Домашний кинотеатр", room_games: "Игровая комната", room_veranda: "Веранда",
-  reduce_motion: "Уменьшить анимацию", title_overflow: "Длинные названия", overflow_ellipsis: "Обрезать многоточием", overflow_wrap: "На несколько строк", overflow_scroll: "Прокрутка", title_lines: "Строки при переносе", title_lines_helper: "Максимальное число строк при переносе (0: без ограничения)",
+  animations: "Анимации", title_overflow: "Длинные названия", overflow_ellipsis: "Обрезать многоточием", overflow_wrap: "На несколько строк", overflow_scroll: "Прокрутка", title_lines: "Строки при переносе", title_lines_helper: "Максимальное число строк при переносе (0: без ограничения)",
   picture: "Изображение устройства", picture_auto: "Автоматически (по устройству)", picture_speaker: "Колонка", picture_tv: "Телевизор", picture_receiver: "Ресивер", picture_streaming_box: "Медиаприставка", picture_helper: "Для плеера этой карточки; для нескольких плееров используйте «pictures» в YAML",
   ov_close: "Свернуть",
   ov_items: "Порядок и рисунки",

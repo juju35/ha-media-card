@@ -139,7 +139,7 @@ export class OvCard extends HTMLElement {
   setConfig(config) {
     if (config.entities != null && !Array.isArray(config.entities)) throw new Error("`entities` must be a list");
     this._config = { ...this.constructor.defaults, ...config };
-    this.toggleAttribute?.("reduce-motion", this._config.reduce_motion === true);
+    this.toggleAttribute?.("still", this._config.animations === false);
     this._opened = this._sure = this._sig = this._places = this._folded = null;
     this._update();
   }
@@ -368,7 +368,7 @@ export class OvCard extends HTMLElement {
       panel.className = "ovpanel";
       panel._ovKey = key;
       const card = document.createElement(tag);
-      card.setConfig({ type: `custom:${tag}`, ...(this._config.language ? { language: this._config.language } : {}), ...(this._config.reduce_motion === true ? { reduce_motion: true } : {}), ...this._full({ ...item, conf }), illustration: false });
+      card.setConfig({ type: `custom:${tag}`, ...(this._config.language ? { language: this._config.language } : {}), ...(this._config.animations === false ? { animations: false } : {}), ...this._full({ ...item, conf }), illustration: false });
       const close = document.createElement("button");
       close.className = "ovclose";
       close.dataset.k = "close";
@@ -392,7 +392,7 @@ export class OvCard extends HTMLElement {
 
   // No motion wanted: by the option, or by the system.
   _still() {
-    return this._config.reduce_motion === true || !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    return this._config.animations === false || !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   }
 
   // A click elsewhere leaves a panel scrolled out above alone: folded, it would move what is on screen.

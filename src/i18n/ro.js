@@ -18,7 +18,7 @@ export default {
   illustration: "Ilustrație animată", illustration_theme: "Tema ilustrației", theme_auto: "Automat (urmează tema)", theme_day: "Zi", theme_night: "Noapte",
   room_type: "Tipul camerei", room_type_helper: "Culoarea pereților, mobilierul și podeaua imaginii; automat: după numele sau pictograma zonei",
   room_auto: "Automat", room_none: "Neutru", room_living: "Sufragerie", room_bedroom: "Dormitor", room_kids: "Camera copiilor", room_kitchen: "Bucătărie", room_dining: "Sufragerie de masă", room_office: "Birou", room_loggia: "Logie", room_nursery: "Camera bebelușului", room_teen: "Camera adolescentului", room_guest: "Camera de oaspeți", room_cinema: "Cinema acasă", room_games: "Sală de jocuri", room_veranda: "Verandă",
-  reduce_motion: "Redu animațiile", title_overflow: "Titluri lungi", overflow_ellipsis: "Tăiate cu puncte de suspensie", overflow_wrap: "Pe mai multe rânduri", overflow_scroll: "Derulare", title_lines: "Rânduri la încadrare", title_lines_helper: "Număr maxim de rânduri la încadrare (0: fără limită)",
+  animations: "Animații", title_overflow: "Titluri lungi", overflow_ellipsis: "Tăiate cu puncte de suspensie", overflow_wrap: "Pe mai multe rânduri", overflow_scroll: "Derulare", title_lines: "Rânduri la încadrare", title_lines_helper: "Număr maxim de rânduri la încadrare (0: fără limită)",
   picture: "Imaginea dispozitivului", picture_auto: "Automat (după dispozitiv)", picture_speaker: "Boxă", picture_tv: "Televizor", picture_receiver: "Receiver AV", picture_streaming_box: "Box multimedia", picture_helper: "Pentru playerul acestui card; cu mai multe playere, folosiți „pictures” în YAML",
   ov_close: "Restrânge",
   ov_items: "Ordine și imagini",

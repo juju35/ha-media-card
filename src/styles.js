@@ -2,7 +2,7 @@
 // Styles
 // ---------------------------------------------------------------------------
 
-// Animations of the card, as in the other ha-* cards: each state plays its own; prefers-reduced-motion and `reduce_motion` stop them.
+// Animations of the card, as in the other ha-* cards: each state plays its own; prefers-reduced-motion and `animations: false` stop them.
 //   mc-spin   — the record turns behind the artwork while playing; the buffering ring turns
 //   mc-eq     — the equalizer bars bounce while playing (and the receiver's level meter)
 //   mc-glow   — the paused equalizer and the TV screen glow slowly
@@ -11,10 +11,10 @@
 //   mc-ring   — rings around the playing rooms of a group
 //   mc-slide  — the record slides out of the sleeve when playback starts
 //   mc-marquee — a track text wider than its line scrolls to its end and back (`title_overflow: scroll`)
-// `reduce_motion: true`, on the card's host: what prefers-reduced-motion does, for that card alone.
+// `animations: false`, on the card's host: what prefers-reduced-motion does, for that card alone.
 export const STILL_STYLE = `
-  :host([reduce-motion]) *, :host([reduce-motion]) *::before, :host([reduce-motion]) *::after { animation: none !important; transition: none !important; }
-  :host([reduce-motion]) .mc-wave { opacity: .7; }
+  :host([still]) *, :host([still]) *::before, :host([still]) *::after { animation: none !important; transition: none !important; }
+  :host([still]) .mc-wave { opacity: .7; }
 `;
 
 export const ANIM_STYLE = `
