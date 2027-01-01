@@ -817,6 +817,33 @@ test("title_overflow: ellipsis by default, wrap on title_lines lines, scroll in 
   assert.match(list, /class="prow-sub mt"><span class="mq">/);
 });
 
+test("animations: false marks the card and cuts the texts that would scroll", () => {
+  for (const Card of [mc.MediaCard, mc.MediaMiniCard]) {
+    const attrs = {};
+    const card = new Card();
+    card.setAttribute = (n, v) => (attrs[n] = v);
+    card.removeAttribute = (n) => delete attrs[n];
+    card.toggleAttribute = (n, on) => (on ? (attrs[n] = "") : delete attrs[n]);
+    card.setConfig({ entity: LIVING, title_overflow: "scroll" });
+    assert.deepEqual(attrs, { "title-overflow": "scroll" });
+    card.setConfig({ entity: LIVING, title_overflow: "scroll", animations: false });
+    assert.deepEqual(attrs, { still: "" });
+    card.hass = makeHass();
+    assert.doesNotMatch(html(card), /class="mq"/);
+    card.setConfig({ entity: LIVING, title_overflow: "wrap", animations: false });
+    assert.equal(attrs["title-overflow"], "wrap");
+  }
+});
+
+test("animations: in both visual editors, kept out of the YAML when on", () => {
+  for (const Editor of [mc.MediaCardEditor, mc.MediaMiniCardEditor]) {
+    const { form, events } = editorForm(Editor, { entity: LIVING });
+    assert.ok(schemaNames(form.schema).includes("animations"));
+    form.listeners["value-changed"]({ stopPropagation() {}, detail: { value: { entity: LIVING, animations: true } } });
+    assert.deepEqual({ ...events[0].detail.config }, { entity: LIVING });
+  }
+});
+
 test("title_overflow: in both visual editors, default values kept out of the YAML", () => {
   for (const Editor of [mc.MediaCardEditor, mc.MediaMiniCardEditor]) {
     const { form, events } = editorForm(Editor, { entity: LIVING });

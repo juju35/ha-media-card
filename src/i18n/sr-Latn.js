@@ -18,7 +18,7 @@ export default {
   illustration: "Animirana ilustracija", illustration_theme: "Tema ilustracije", theme_auto: "Automatski (prati temu)", theme_day: "Dan", theme_night: "Noć",
   room_type: "Vrsta prostorije", room_type_helper: "Boja zida, nameštaj i pod slike; automatski: prema imenu ili ikoni oblasti",
   room_auto: "Automatski", room_none: "Neutralno", room_living: "Dnevna soba", room_bedroom: "Spavaća soba", room_kids: "Dečja soba", room_kitchen: "Kuhinja", room_dining: "Trpezarija", room_office: "Kancelarija", room_loggia: "Lođa", room_nursery: "Beba soba", room_teen: "Soba tinejdžera", room_guest: "Gostinska soba", room_cinema: "Kućni bioskop", room_games: "Soba za igru", room_veranda: "Veranda",
-  title_overflow: "Dugi naslovi", overflow_ellipsis: "Skrati trotačkom", overflow_wrap: "U više redova", overflow_scroll: "Klizanje", title_lines: "Redovi pri prelamanju", title_lines_helper: "Najveći broj redova pri prelamanju (0: bez ograničenja)",
+  animations: "Animacije", title_overflow: "Dugi naslovi", overflow_ellipsis: "Skrati trotačkom", overflow_wrap: "U više redova", overflow_scroll: "Klizanje", title_lines: "Redovi pri prelamanju", title_lines_helper: "Najveći broj redova pri prelamanju (0: bez ograničenja)",
   picture: "Slika uređaja", picture_auto: "Automatski (prema uređaju)", picture_speaker: "Zvučnik", picture_tv: "Televizor", picture_receiver: "Risiver", picture_streaming_box: "Multimedijalni boks", picture_helper: "Za plejer ove kartice; za više plejera koristite „pictures“ u YAML-u",
   ov_close: "Sklopi",
   ov_items: "Redosled i slike",

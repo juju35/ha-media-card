@@ -18,7 +18,7 @@ export default {
   illustration: "Animált illusztráció", illustration_theme: "Az illusztráció témája", theme_auto: "Automatikus (a témát követi)", theme_day: "Nappal", theme_night: "Éjszaka",
   room_type: "Helyiség típusa", room_type_helper: "A kép falszíne, bútorai és padlója; automatikus: a terület neve vagy ikonja alapján",
   room_auto: "Automatikus", room_none: "Semleges", room_living: "Nappali", room_bedroom: "Hálószoba", room_kids: "Gyerekszoba", room_kitchen: "Konyha", room_dining: "Étkező", room_office: "Iroda", room_loggia: "Loggia", room_nursery: "Babaszoba", room_teen: "Kamaszszoba", room_guest: "Vendégszoba", room_cinema: "Házimozi", room_games: "Játékszoba", room_veranda: "Télikert",
-  title_overflow: "Hosszú címek", overflow_ellipsis: "Levágás három ponttal", overflow_wrap: "Több sorba tördelve", overflow_scroll: "Görgetés", title_lines: "Sorok tördeléskor", title_lines_helper: "Sorok legnagyobb száma tördeléskor (0: nincs korlát)",
+  animations: "Animációk", title_overflow: "Hosszú címek", overflow_ellipsis: "Levágás három ponttal", overflow_wrap: "Több sorba tördelve", overflow_scroll: "Görgetés", title_lines: "Sorok tördeléskor", title_lines_helper: "Sorok legnagyobb száma tördeléskor (0: nincs korlát)",
   picture: "Az eszköz képe", picture_auto: "Automatikus (az eszköz szerint)", picture_speaker: "Hangszóró", picture_tv: "Televízió", picture_receiver: "Rádióerősítő", picture_streaming_box: "Médiabox", picture_helper: "A kártya lejátszójához; több lejátszónál használja a „pictures” beállítást YAML-ben",
   ov_close: "Összecsukás",
   ov_items: "Sorrend és képek",

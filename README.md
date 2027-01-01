@@ -67,7 +67,7 @@ The cards work on top of the integrations you already use, and draw only what ea
 - **Apple TV and HomePod**: the app playing in the subtitle, the episode (*Series · S1E4*), the apps as sources, an optional **remote** (`show_remote`); a HomePod is a speaker
 - **Philips TV**: *Recording* and *New recording* tags, **Ambilight**, **Ambilight + Hue** and **screen** on / off buttons, and the optional **remote** (`show_remote`) sent as Philips keys
 - **Android / Google TV** (Android TV Remote): the optional **remote** (`show_remote`) sent as Android key codes
-- **Animated**: the record slides out of the sleeve and turns while playing, the equalizer bounces, glows while paused, a ring turns while buffering, the drawn speaker beats, the TV screen glows, the playing rooms of a group ring (see [Animations](#animations)); `prefers-reduced-motion` stops them
+- **Animated**: the record slides out of the sleeve and turns while playing, the equalizer bounces, glows while paused, a ring turns while buffering, the drawn speaker beats, the TV screen glows, the playing rooms of a group ring (see [Animations](#animations)); `prefers-reduced-motion` stops them, and `animations: false` does it for one card
 - Drawn **speaker, TV and receiver** pictures for a player without artwork, following its `device_class`, and **device pictures** by model for Echo speakers and displays, HomePods, Google Home Mini / Nest Mini, Apple TV and Mi Box streaming boxes and Yamaha RX-V receivers; `picture` picks another one (see [Drawn pictures](#drawn-pictures))
 - Header icon of the kind of player (speaker, speaker group, TV, receiver) in a tinted circle colored by its state, and a state chip on the title line
 - Collapsible sections (source, queue and favorites folded by default); a click elsewhere on the page folds them back
@@ -266,6 +266,7 @@ language: fr
 | `show_volume` | both | `true` | Volume slider (or - / + buttons) and mute |
 | `title_overflow` | both | `ellipsis` | Long track texts (title, artist, album, a player's track line in a list): `ellipsis` cuts them with `…`, `wrap` puts them on several lines (see `title_lines`), `scroll` makes a text wider than its line scroll to its end and back (a marquee, only when it does not fit; it stays cut with `…` when the system asks for reduced motion) |
 | `title_lines` | both | `2` | With `title_overflow: wrap`: maximum number of lines of each text, `0` for no limit |
+| `animations` | both | `true` | `false` stops the animations, the transitions and the scrolling texts of this card (`title_overflow: scroll` then cuts them with `…`); its states, its progress and its buttons stay. `prefers-reduced-motion` stops them too, whatever the option says |
 | `zoom` | mini | `true` | Detail button at the top right of the mini card: it shows the full card's content (with the same options, so `entities`, `favorites`, `collapsed`… can be set on the mini card too, in YAML or, but for `favorites`, in its visual editor) and switches back; `false` removes the button |
 | `show_background` | both | `true` | Blurred artwork behind the whole card |
 | `entities` | both | Players the shown one can group with | Rooms of the card: a list of `media_player` entities (or `- entity: media_player.x`), listed after the shown player |
@@ -492,6 +493,7 @@ entities:
 | `illustration` | boolean | `true` | The illustrated header (`false`: the plain header) |
 | `illustration_theme` | string | `auto` | `auto` (night with a dark theme), `day` or `night` |
 | `room_type` | string | `auto` | The room of the header, as on the other cards |
+| `animations` | boolean | `true` | `false` stops the animations and the transitions of the card and of the one it unfolds |
 | `show_remote` | boolean | `true` | A remote button on the tile of an Apple TV, a Philips TV or an Android TV, which unfolds it with its remote; for one player, in its item of `entities` |
 | `language` | string | Home Assistant's | The card's language |
 
@@ -501,7 +503,7 @@ All captures are rendered from mock data by `npm run screenshots`, each in the l
 
 ### Animations
 
-Each state plays its own animation, and every one of them honours `prefers-reduced-motion`.
+Each state plays its own animation, and every one of them honours `prefers-reduced-motion`. `animations: false` stops them on one card only, whatever the system asks for.
 
 While playing, the record slides out of its sleeve and turns behind the artwork, and the equalizer bars bounce:
 

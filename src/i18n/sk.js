@@ -18,7 +18,7 @@ export default {
   illustration: "Animovaná ilustrácia", illustration_theme: "Téma ilustrácie", theme_auto: "Automaticky (podľa témy)", theme_day: "Deň", theme_night: "Noc",
   room_type: "Typ miestnosti", room_type_helper: "Farba stien, nábytok a podlaha obrázka; automaticky: podľa názvu alebo ikony oblasti",
   room_auto: "Automaticky", room_none: "Neutrálne", room_living: "Obývačka", room_bedroom: "Spálňa", room_kids: "Detská izba", room_kitchen: "Kuchyňa", room_dining: "Jedáleň", room_office: "Pracovňa", room_loggia: "Loggia", room_nursery: "Izba bábätka", room_teen: "Izba tínedžera", room_guest: "Hosťovská izba", room_cinema: "Domáce kino", room_games: "Herňa", room_veranda: "Veranda",
-  title_overflow: "Dlhé názvy", overflow_ellipsis: "Skrátiť trojbodkou", overflow_wrap: "Na viac riadkov", overflow_scroll: "Posúvanie", title_lines: "Riadky pri zalomení", title_lines_helper: "Najväčší počet riadkov pri zalomení (0: bez obmedzenia)",
+  animations: "Animácie", title_overflow: "Dlhé názvy", overflow_ellipsis: "Skrátiť trojbodkou", overflow_wrap: "Na viac riadkov", overflow_scroll: "Posúvanie", title_lines: "Riadky pri zalomení", title_lines_helper: "Najväčší počet riadkov pri zalomení (0: bez obmedzenia)",
   picture: "Obrázok zariadenia", picture_auto: "Automaticky (podľa zariadenia)", picture_speaker: "Reproduktor", picture_tv: "Televízor", picture_receiver: "AV prijímač", picture_streaming_box: "Multimediálny box", picture_helper: "Pre prehrávač tejto karty; pri viacerých prehrávačoch použite „pictures“ v YAML",
   ov_close: "Zbaliť",
   ov_items: "Poradie a obrázky",

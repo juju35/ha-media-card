@@ -148,6 +148,7 @@ export class MediaCardEditor extends MediaEditorBase {
       ["show_title", true],
       ["show_subtitle", true],
       ["show_background", true],
+      ["animations", true],
       ["show_progress", true],
       ["show_controls", true],
       ["show_volume", true],

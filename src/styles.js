@@ -2,7 +2,7 @@
 // Styles
 // ---------------------------------------------------------------------------
 
-// Animations of the card, as in the other ha-* cards: each state plays its own, and prefers-reduced-motion stops them.
+// Animations of the card, as in the other ha-* cards: each state plays its own; prefers-reduced-motion and `animations: false` stop them.
 //   mc-spin   — the record turns behind the artwork while playing; the buffering ring turns
 //   mc-eq     — the equalizer bars bounce while playing (and the receiver's level meter)
 //   mc-glow   — the paused equalizer and the TV screen glow slowly
@@ -11,6 +11,12 @@
 //   mc-ring   — rings around the playing rooms of a group
 //   mc-slide  — the record slides out of the sleeve when playback starts
 //   mc-marquee — a track text wider than its line scrolls to its end and back (`title_overflow: scroll`)
+// `animations: false`, on the card's host: what prefers-reduced-motion does, for that card alone.
+export const STILL_STYLE = `
+  :host([still]) *, :host([still]) *::before, :host([still]) *::after { animation: none !important; transition: none !important; }
+  :host([still]) .mc-wave { opacity: .7; }
+`;
+
 export const ANIM_STYLE = `
   @keyframes mc-spin { to { transform: rotate(360deg); } }
   @keyframes mc-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
@@ -20,6 +26,7 @@ export const ANIM_STYLE = `
   @keyframes mc-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mc-accent) 55%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
   @keyframes mc-slide { from { transform: translateX(-40%) rotate(-90deg); } to { transform: translateX(0) rotate(0deg); } }
   @keyframes mc-marquee { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(var(--mq-shift, 0px)); } }
+  ${STILL_STYLE}
   .cone { transform-box: fill-box; transform-origin: center; }
   .cone.beat { animation: mc-beat .5s ease-in-out infinite; }
   .wave { transform-box: fill-box; transform-origin: center; animation: mc-wave 1.5s ease-out infinite; }
