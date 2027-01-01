@@ -18,7 +18,7 @@ export default {
   illustration: "Ilustração animada", illustration_theme: "Tema da ilustração", theme_auto: "Automático (segue o tema)", theme_day: "Dia", theme_night: "Noite",
   room_type: "Tipo de divisão", room_type_helper: "Cor da parede, mobília e chão da imagem; automático: pelo nome ou ícone da área",
   room_auto: "Automático", room_none: "Neutro", room_living: "Sala de estar", room_bedroom: "Quarto", room_kids: "Quarto de criança", room_kitchen: "Cozinha", room_dining: "Sala de jantar", room_office: "Escritório", room_loggia: "Lógia", room_nursery: "Quarto do bebé", room_teen: "Quarto de adolescente", room_guest: "Quarto de hóspedes", room_cinema: "Cinema em casa", room_games: "Sala de jogos", room_veranda: "Marquise",
-  title_overflow: "Títulos longos", overflow_ellipsis: "Cortar com reticências", overflow_wrap: "Em várias linhas", overflow_scroll: "Deslizar", title_lines: "Linhas na quebra", title_lines_helper: "Número máximo de linhas na quebra (0: sem limite)",
+  reduce_motion: "Reduzir as animações", title_overflow: "Títulos longos", overflow_ellipsis: "Cortar com reticências", overflow_wrap: "Em várias linhas", overflow_scroll: "Deslizar", title_lines: "Linhas na quebra", title_lines_helper: "Número máximo de linhas na quebra (0: sem limite)",
   picture: "Imagem do dispositivo", picture_auto: "Automática (conforme o dispositivo)", picture_speaker: "Coluna", picture_tv: "Televisor", picture_receiver: "Recetor AV", picture_streaming_box: "Box multimédia", picture_helper: "Para o leitor deste cartão; com vários leitores, use «pictures» em YAML",
   ov_close: "Recolher",
   ov_items: "Ordem e imagens",

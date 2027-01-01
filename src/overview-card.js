@@ -6,6 +6,7 @@ import { F, ICONS } from "./core.js";
 import { ACCENTS, DEVICE_PICTURES, FINISH, PICTURES, PICTURE_NAMES, SCENE_STYLE, artOf, duration, esc, familyOf, groupOf, has, iconClass, idleSession, isActive, isOff, isPlaying, kindFor, nameOf, offline, platformOf, position, remoteOf, svgIcon, t } from "./helpers.js";
 import { fitScene } from "./scene-banner.js";
 import { PICTURE_LABELS } from "./visual-editors.js";
+import { STILL_STYLE } from "./styles.js";
 import { OvCard } from "./overview-base.js";
 import { ovEditor } from "./overview-editor.js";
 
@@ -15,8 +16,8 @@ const SERVICES = { play: "media_play", pause: "media_pause", stop: "media_stop",
 export class MediaOverviewCard extends OvCard {
   static tag = "media-overview-card";
   static full = "media-card";
-  static defaults = { illustration: true, illustration_theme: "auto", room_type: "auto", columns: 2 };
-  static styles = `:host { --mc-idle: var(--secondary-text-color, #9e9e9e); }${SCENE_STYLE}
+  static defaults = { illustration: true, illustration_theme: "auto", room_type: "auto", columns: 2, reduce_motion: false };
+  static styles = `:host { --mc-idle: var(--secondary-text-color, #9e9e9e); }${SCENE_STYLE}${STILL_STYLE}
     .banner .ground { display: none; }
     .banner .sub { font-size: 13px; }
     .pic .pic { width: 48px; height: 48px; padding: 0; background: none; }
@@ -217,5 +218,6 @@ export const MediaOverviewCardEditor = ovEditor({
     { name: "illustration", selector: { boolean: {} } },
     { name: "illustration_theme", selector: choice(tr, ["auto", "day", "night"], "theme_") },
     { name: "room_type", selector: choice(tr, ["auto", "none", ...MC_ROOM_TYPES], "room_") },
+    { name: "reduce_motion", selector: { boolean: {} } },
   ],
 });

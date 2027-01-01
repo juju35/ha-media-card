@@ -18,7 +18,7 @@ export default {
   illustration: "Animēta ilustrācija", illustration_theme: "Ilustrācijas motīvs", theme_auto: "Automātiski (atbilstoši tēmai)", theme_day: "Diena", theme_night: "Nakts",
   room_type: "Telpas veids", room_type_helper: "Attēla sienu krāsa, mēbeles un grīda; automātiski: pēc apgabala nosaukuma vai ikonas",
   room_auto: "Automātiski", room_none: "Neitrāls", room_living: "Dzīvojamā istaba", room_bedroom: "Guļamistaba", room_kids: "Bērnistaba", room_kitchen: "Virtuve", room_dining: "Ēdamistaba", room_office: "Birojs", room_loggia: "Lodžija", room_nursery: "Mazuļa istaba", room_teen: "Pusaudža istaba", room_guest: "Viesu istaba", room_cinema: "Mājas kinozāle", room_games: "Spēļu istaba", room_veranda: "Veranda",
-  title_overflow: "Gari nosaukumi", overflow_ellipsis: "Saīsināt ar daudzpunkti", overflow_wrap: "Vairākās rindās", overflow_scroll: "Ritināt", title_lines: "Rindas, pārnesot", title_lines_helper: "Lielākais rindu skaits, pārnesot (0: bez ierobežojuma)",
+  reduce_motion: "Samazināt animācijas", title_overflow: "Gari nosaukumi", overflow_ellipsis: "Saīsināt ar daudzpunkti", overflow_wrap: "Vairākās rindās", overflow_scroll: "Ritināt", title_lines: "Rindas, pārnesot", title_lines_helper: "Lielākais rindu skaits, pārnesot (0: bez ierobežojuma)",
   picture: "Ierīces attēls", picture_auto: "Automātiski (pēc ierīces)", picture_speaker: "Skaļrunis", picture_tv: "Televizors", picture_receiver: "AV uztvērējs", picture_streaming_box: "Multivides pierīce", picture_helper: "Šīs kartītes atskaņotājam; vairākiem atskaņotājiem izmantojiet “pictures” YAML konfigurācijā",
   ov_close: "Sakļaut",
   ov_items: "Secība un attēli",

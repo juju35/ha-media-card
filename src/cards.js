@@ -201,7 +201,10 @@ export class MediaBase extends HTMLElement {
     this.toggleAttribute?.("hide-title", config.show_title === false);
     this.toggleAttribute?.("hide-subtitle", config.show_subtitle === false);
     // Long track texts (title_overflow): ellipsis (default), wrap on title_lines lines (0: every line) or scroll.
-    const overflow = OVERFLOWS.includes(config.title_overflow) ? config.title_overflow : "ellipsis";
+    // With `reduce_motion`, a text that would scroll is cut, as when the system asks for reduced motion.
+    const still = config.reduce_motion === true;
+    this.toggleAttribute?.("reduce-motion", still);
+    const overflow = OVERFLOWS.includes(config.title_overflow) && !(still && config.title_overflow === "scroll") ? config.title_overflow : "ellipsis";
     this._overflow = overflow;
     this._mq = new Map();
     if (overflow === "ellipsis") this.removeAttribute?.("title-overflow");

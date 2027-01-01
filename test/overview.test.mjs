@@ -329,3 +329,21 @@ live("the drawings of a device, for a page that lets them be chosen: those of th
   assert.equal(r.same, r.auto, "the one it has by itself, whatever is set");
   assert.ok(r.list.length > 5 && r.list.every((x) => r.options.includes(x.option) && x.value && x.label && /<(svg|img)/.test(x.art)));
 });
+
+// What still moves in the card and in the one it unfolds, with the system asking for nothing.
+const moving = (page) =>
+  page.evaluate(() => {
+    const roots = [window.el.shadowRoot, window.el._panel?._ovCard.shadowRoot].filter(Boolean);
+    return roots.map((root) => root.getAnimations().length);
+  });
+
+live("something moves without `reduce_motion`", TAG, {}, async (page) => {
+  await page.locator('[data-k="o-media_player.lounge"]').click();
+  assert.ok((await moving(page))[1] > 0);
+});
+
+live("`reduce_motion` stops the overview and the card it unfolds", TAG, { reduce_motion: true }, async (page) => {
+  await page.locator('[data-k="o-media_player.lounge"]').click();
+  assert.deepEqual(await moving(page), [0, 0]);
+  assert.equal(await page.locator("media-card .progress").count(), 1);
+});

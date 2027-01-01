@@ -18,7 +18,7 @@ export default {
   illustration: "Ilustración animada", illustration_theme: "Tema de la ilustración", theme_auto: "Automático (sigue el tema)", theme_day: "Día", theme_night: "Noche",
   room_type: "Tipo de habitación", room_type_helper: "Color de pared, muebles y suelo de la imagen; automático: según el nombre o el icono del área",
   room_auto: "Automático", room_none: "Neutro", room_living: "Salón", room_bedroom: "Dormitorio", room_kids: "Habitación infantil", room_kitchen: "Cocina", room_dining: "Comedor", room_office: "Despacho", room_loggia: "Logia", room_nursery: "Habitación del bebé", room_teen: "Habitación juvenil", room_guest: "Habitación de invitados", room_cinema: "Cine en casa", room_games: "Sala de juegos", room_veranda: "Galería acristalada",
-  title_overflow: "Títulos largos", overflow_ellipsis: "Cortar con puntos suspensivos", overflow_wrap: "En varias líneas", overflow_scroll: "Desplazamiento", title_lines: "Líneas al ajustar", title_lines_helper: "Número máximo de líneas al ajustar (0: sin límite)",
+  reduce_motion: "Reducir las animaciones", title_overflow: "Títulos largos", overflow_ellipsis: "Cortar con puntos suspensivos", overflow_wrap: "En varias líneas", overflow_scroll: "Desplazamiento", title_lines: "Líneas al ajustar", title_lines_helper: "Número máximo de líneas al ajustar (0: sin límite)",
   picture: "Imagen del dispositivo", picture_auto: "Automática (según el dispositivo)", picture_speaker: "Altavoz", picture_tv: "Televisor", picture_receiver: "Receptor AV", picture_streaming_box: "Reproductor de streaming", picture_helper: "Para el reproductor de esta tarjeta; con varios reproductores, usa «pictures» en YAML",
   ov_close: "Plegar",
   ov_items: "Orden e imágenes",

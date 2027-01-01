@@ -18,7 +18,7 @@ export default {
   illustration: "Animierte Illustration", illustration_theme: "Thema der Illustration", theme_auto: "Automatisch (folgt dem Design)", theme_day: "Tag", theme_night: "Nacht",
   room_type: "Raumtyp", room_type_helper: "Wandfarbe, Möbel und Boden des Bildes; automatisch: aus Name oder Symbol des Bereichs",
   room_auto: "Automatisch", room_none: "Neutral", room_living: "Wohnzimmer", room_bedroom: "Schlafzimmer", room_kids: "Kinderzimmer", room_kitchen: "Küche", room_dining: "Esszimmer", room_office: "Büro", room_loggia: "Loggia", room_nursery: "Babyzimmer", room_teen: "Jugendzimmer", room_guest: "Gästezimmer", room_cinema: "Heimkino", room_games: "Spielzimmer", room_veranda: "Wintergarten",
-  title_overflow: "Lange Titel", overflow_ellipsis: "Mit Auslassungspunkten kürzen", overflow_wrap: "Auf mehrere Zeilen umbrechen", overflow_scroll: "Laufschrift", title_lines: "Zeilen beim Umbruch", title_lines_helper: "Maximale Zeilenzahl beim Umbruch (0: unbegrenzt)",
+  reduce_motion: "Animationen reduzieren", title_overflow: "Lange Titel", overflow_ellipsis: "Mit Auslassungspunkten kürzen", overflow_wrap: "Auf mehrere Zeilen umbrechen", overflow_scroll: "Laufschrift", title_lines: "Zeilen beim Umbruch", title_lines_helper: "Maximale Zeilenzahl beim Umbruch (0: unbegrenzt)",
   picture: "Gerätebild", picture_auto: "Automatisch (nach Gerät)", picture_speaker: "Lautsprecher", picture_tv: "Fernseher", picture_receiver: "Receiver", picture_streaming_box: "Streaming-Box", picture_helper: "Für den Player dieser Karte; bei mehreren Playern „pictures“ in YAML verwenden",
   ov_close: "Einklappen",
   ov_items: "Reihenfolge und Bilder",

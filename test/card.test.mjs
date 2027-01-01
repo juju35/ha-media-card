@@ -817,6 +817,33 @@ test("title_overflow: ellipsis by default, wrap on title_lines lines, scroll in 
   assert.match(list, /class="prow-sub mt"><span class="mq">/);
 });
 
+test("reduce_motion: marks the card and cuts the texts that would scroll, off by default", () => {
+  for (const Card of [mc.MediaCard, mc.MediaMiniCard]) {
+    const attrs = {};
+    const card = new Card();
+    card.setAttribute = (n, v) => (attrs[n] = v);
+    card.removeAttribute = (n) => delete attrs[n];
+    card.toggleAttribute = (n, on) => (on ? (attrs[n] = "") : delete attrs[n]);
+    card.setConfig({ entity: LIVING, title_overflow: "scroll" });
+    assert.deepEqual(attrs, { "title-overflow": "scroll" });
+    card.setConfig({ entity: LIVING, title_overflow: "scroll", reduce_motion: true });
+    assert.deepEqual(attrs, { "reduce-motion": "" });
+    card.hass = makeHass();
+    assert.doesNotMatch(html(card), /class="mq"/);
+    card.setConfig({ entity: LIVING, title_overflow: "wrap", reduce_motion: true });
+    assert.equal(attrs["title-overflow"], "wrap");
+  }
+});
+
+test("reduce_motion: in both visual editors, kept out of the YAML when off", () => {
+  for (const Editor of [mc.MediaCardEditor, mc.MediaMiniCardEditor]) {
+    const { form, events } = editorForm(Editor, { entity: LIVING });
+    assert.ok(schemaNames(form.schema).includes("reduce_motion"));
+    form.listeners["value-changed"]({ stopPropagation() {}, detail: { value: { entity: LIVING, reduce_motion: false } } });
+    assert.deepEqual({ ...events[0].detail.config }, { entity: LIVING });
+  }
+});
+
 test("title_overflow: in both visual editors, default values kept out of the YAML", () => {
   for (const Editor of [mc.MediaCardEditor, mc.MediaMiniCardEditor]) {
     const { form, events } = editorForm(Editor, { entity: LIVING });

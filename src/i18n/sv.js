@@ -18,7 +18,7 @@ export default {
   illustration: "Animerad illustration", illustration_theme: "Illustrationens tema", theme_auto: "Automatiskt (följer temat)", theme_day: "Dag", theme_night: "Natt",
   room_type: "Rumstyp", room_type_helper: "Väggfärg, möbler och golv i bilden; automatiskt: från områdets namn eller ikon",
   room_auto: "Automatiskt", room_none: "Neutral", room_living: "Vardagsrum", room_bedroom: "Sovrum", room_kids: "Barnrum", room_kitchen: "Kök", room_dining: "Matsal", room_office: "Kontor", room_loggia: "Loggia", room_nursery: "Babyrum", room_teen: "Tonårsrum", room_guest: "Gästrum", room_cinema: "Hemmabio", room_games: "Spelrum", room_veranda: "Uterum",
-  title_overflow: "Långa titlar", overflow_ellipsis: "Korta med ellips", overflow_wrap: "Radbryt över flera rader", overflow_scroll: "Rulla", title_lines: "Rader vid radbrytning", title_lines_helper: "Högsta antal rader vid radbrytning (0: ingen gräns)",
+  reduce_motion: "Minska animationer", title_overflow: "Långa titlar", overflow_ellipsis: "Korta med ellips", overflow_wrap: "Radbryt över flera rader", overflow_scroll: "Rulla", title_lines: "Rader vid radbrytning", title_lines_helper: "Högsta antal rader vid radbrytning (0: ingen gräns)",
   picture: "Enhetsbild", picture_auto: "Automatiskt (efter enheten)", picture_speaker: "Högtalare", picture_tv: "Tv", picture_receiver: "Receiver", picture_streaming_box: "Mediebox", picture_helper: "För kortets spelare; använd ”pictures” i YAML vid flera spelare",
   ov_close: "Fäll ihop",
   ov_items: "Ordning och bilder",

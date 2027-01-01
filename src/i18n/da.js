@@ -18,7 +18,7 @@ export default {
   illustration: "Animeret illustration", illustration_theme: "Illustrationens tema", theme_auto: "Automatisk (følger temaet)", theme_day: "Dag", theme_night: "Nat",
   room_type: "Rumtype", room_type_helper: "Vægfarve, møbler og gulv i billedet; automatisk: ud fra områdets navn eller ikon",
   room_auto: "Automatisk", room_none: "Neutral", room_living: "Stue", room_bedroom: "Soveværelse", room_kids: "Børneværelse", room_kitchen: "Køkken", room_dining: "Spisestue", room_office: "Kontor", room_loggia: "Loggia", room_nursery: "Babyværelse", room_teen: "Teenageværelse", room_guest: "Gæsteværelse", room_cinema: "Hjemmebiograf", room_games: "Spillerum", room_veranda: "Udestue",
-  title_overflow: "Lange titler", overflow_ellipsis: "Afkort med ellipse", overflow_wrap: "Ombryd over flere linjer", overflow_scroll: "Rul", title_lines: "Linjer ved ombrydning", title_lines_helper: "Maksimalt antal linjer ved ombrydning (0: ingen grænse)",
+  reduce_motion: "Reducer animationer", title_overflow: "Lange titler", overflow_ellipsis: "Afkort med ellipse", overflow_wrap: "Ombryd over flere linjer", overflow_scroll: "Rul", title_lines: "Linjer ved ombrydning", title_lines_helper: "Maksimalt antal linjer ved ombrydning (0: ingen grænse)",
   picture: "Enhedsbillede", picture_auto: "Automatisk (efter enheden)", picture_speaker: "Højttaler", picture_tv: "Tv", picture_receiver: "Receiver", picture_streaming_box: "Medieboks", picture_helper: "For dette korts afspiller; brug “pictures” i YAML ved flere afspillere",
   ov_close: "Fold sammen",
   ov_items: "Rækkefølge og billeder",

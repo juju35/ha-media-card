@@ -18,7 +18,7 @@ export default {
   illustration: "Illustrazione animata", illustration_theme: "Tema dell’illustrazione", theme_auto: "Automatico (segue il tema)", theme_day: "Giorno", theme_night: "Notte",
   room_type: "Tipo di stanza", room_type_helper: "Colore delle pareti, mobili e pavimento dell'immagine; automatico: dal nome o dall'icona dell'area",
   room_auto: "Automatico", room_none: "Neutro", room_living: "Soggiorno", room_bedroom: "Camera da letto", room_kids: "Cameretta", room_kitchen: "Cucina", room_dining: "Sala da pranzo", room_office: "Ufficio", room_loggia: "Loggia", room_nursery: "Cameretta del neonato", room_teen: "Camera dei ragazzi", room_guest: "Camera degli ospiti", room_cinema: "Home cinema", room_games: "Sala giochi", room_veranda: "Veranda",
-  title_overflow: "Titoli lunghi", overflow_ellipsis: "Tronca con puntini di sospensione", overflow_wrap: "Su più righe", overflow_scroll: "Scorrimento", title_lines: "Righe a capo", title_lines_helper: "Numero massimo di righe a capo (0: nessun limite)",
+  reduce_motion: "Riduci le animazioni", title_overflow: "Titoli lunghi", overflow_ellipsis: "Tronca con puntini di sospensione", overflow_wrap: "Su più righe", overflow_scroll: "Scorrimento", title_lines: "Righe a capo", title_lines_helper: "Numero massimo di righe a capo (0: nessun limite)",
   picture: "Immagine del dispositivo", picture_auto: "Automatica (in base al dispositivo)", picture_speaker: "Altoparlante", picture_tv: "TV", picture_receiver: "Ricevitore AV", picture_streaming_box: "Box multimediale", picture_helper: "Per il lettore di questa scheda; con più lettori usa «pictures» in YAML",
   ov_close: "Richiudi",
   ov_items: "Ordine e immagini",

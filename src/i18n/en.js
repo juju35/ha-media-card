@@ -18,7 +18,7 @@ export default {
   illustration: "Animated illustration", illustration_theme: "Illustration theme", theme_auto: "Automatic (follows the theme)", theme_day: "Day", theme_night: "Night",
   room_type: "Room type", room_type_helper: "Wall colour, furniture and floor of the picture; automatic: from the area's name or icon",
   room_auto: "Automatic", room_none: "Neutral", room_living: "Living room", room_bedroom: "Bedroom", room_kids: "Kids' room", room_kitchen: "Kitchen", room_dining: "Dining room", room_office: "Office", room_loggia: "Loggia", room_nursery: "Baby's room", room_teen: "Teenager's room", room_guest: "Guest room", room_cinema: "Home cinema", room_games: "Games room", room_veranda: "Conservatory",
-  title_overflow: "Long track titles", overflow_ellipsis: "Cut with an ellipsis", overflow_wrap: "Wrap onto several lines", overflow_scroll: "Scroll", title_lines: "Lines when wrapped", title_lines_helper: "Maximum number of lines with Wrap (0: no limit)",
+  reduce_motion: "Reduce animations", title_overflow: "Long track titles", overflow_ellipsis: "Cut with an ellipsis", overflow_wrap: "Wrap onto several lines", overflow_scroll: "Scroll", title_lines: "Lines when wrapped", title_lines_helper: "Maximum number of lines with Wrap (0: no limit)",
   picture: "Device picture", picture_auto: "Automatic (from the device)", picture_speaker: "Speaker", picture_tv: "TV", picture_receiver: "Receiver", picture_streaming_box: "Streaming box", picture_helper: "For the player of this card; with several players, use “pictures” in YAML",
   ov_close: "Fold back",
   ov_items: "Order and pictures",
