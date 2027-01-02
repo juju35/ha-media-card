@@ -905,3 +905,21 @@ test("charter: no filled button — an outline on a see-through face, at rest an
   assert.match(rule(".btn.primary, .btn.on"), /border-color: color-mix\(in srgb, var\(--mc-accent\) 60%, transparent\)/);
   for (const sel of [".fav", ".room", ".pitem"]) assert.match(rule(sel), /border-radius: 10px/, sel);
 });
+
+test("a stopped player that keeps its title says Last played, with the date it tells (#75)", () => {
+  const stopped = new Date(Date.now() - 3600_000).toISOString();
+  const at = (state, attributes = {}, Card = mc.MediaCard) => {
+    const st = withState(LIVING, { state, last_changed: stopped });
+    st[LIVING].attributes = { ...st[LIVING].attributes, media_position_updated_at: undefined, ...attributes };
+    return html(newCard({}, makeHass(st), Card));
+  };
+  const line = (out) => /class="last">([^<]*)</.exec(out)?.[1];
+  assert.equal(line(at("idle")), "Last played");
+  assert.equal(line(at("standby")), "Last played");
+  assert.match(line(at("idle", { last_played: "2020-03-05T10:00:00Z" })), /^Last played · .*Mar/);
+  assert.match(line(at("idle", { media_position_updated_at: new Date(Date.now() - 2 * 3600_000).toISOString() })), /^Last played · .*\d/);
+  assert.equal(line(at("idle", { media_position_updated_at: new Date(Date.now() - 60_000).toISOString() })), "Last played", "moved since it stopped: no date of a track");
+  for (const state of ["playing", "paused", "buffering", "on", "unavailable"]) assert.equal(line(at(state)), undefined, state);
+  assert.equal(line(at("idle", { media_title: undefined })), undefined);
+  assert.equal(line(at("idle", {}, mc.MediaMiniCard)), "Last played");
+});

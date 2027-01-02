@@ -51,7 +51,8 @@ The cards work on top of the integrations you already use, and draw only what ea
 
 - Two cards: a full **Media Card** (`custom:media-card`) and a compact **Media Mini Card** (`custom:media-mini-card`)
 - **Illustrated header** on both cards: a 90 px banner with the player's own drawn device, nearly its height (the model's picture, else a speaker, TV or receiver), in the room of its area (`room_type`; a quiet living room by default); while it plays, it is lit in the colour of its source and sound waves leave it, a pause sign shows while it is paused; the round icon takes the state's colour (playing, paused in amber, idle or off in grey, unavailable in red); day or night with the Home Assistant theme (`illustration_theme`), or the classic header with `illustration: false`
-- Artwork with a **blurred artwork background** behind the whole card (`show_background`), title, artist, album, and "Track 3 of 12" when the player tells its queue position (Sonos)
+- Artwork with a **blurred artwork background** behind the whole card (`show_background`), title, artist, album, and "Track 3 of 12" when the player tells its queue position (Sonos); a veil of the card's color under the texts keeps them readable over any artwork
+- A player that stopped and keeps its last title says **Last played**, with its date when the player gives one; *Playing* and *Paused* are only for a player that does
 - **Progress** bar with elapsed and total time, moving every second while playing; click it to seek, or focus it and use the arrow keys (10 s), Home and End
 - **Controls**: power, shuffle, previous, play / pause (or stop), next, stop (a button of its own for a player that can both pause and stop, while it plays or is paused; left out on a card narrower than 380 px, so the controls stay on one row), repeat (off → all → one), each one only when the player supports it
 - **Volume** slider with the whole percentage, mute, or - / + buttons for a player that only steps its volume

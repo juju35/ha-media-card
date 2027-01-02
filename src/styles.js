@@ -104,6 +104,9 @@ export const BASE_STYLE = `
              border-top-color: #fff; animation: mc-spin .9s linear infinite; box-sizing: border-box; }
   .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .track { font-size: 15px; font-weight: 500; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .last { font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Over the blurred artwork, a veil of the card color under the texts: a very light or a very dark cover leaves them readable. */
+  .backdrop-art ~ .content .meta { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--card-background-color, #fff) 82%, transparent); }
   .artist, .album { font-size: 13px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .album { font-size: 12px; }
   /* Track texts (title, artist, album, a list row's track line), title_overflow: cut with an ellipsis by default;

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Last played**: a player that stopped and keeps its title says so above it, with the date when the player gives one, instead of showing it like a track under way (#75).
+
+### Fixes
+- **Full card**: a veil of the card's color under the texts keeps them readable over a very light or a very dark artwork (#75).
+
 ## 1.17.0 - 2027-01-01
 
 ### Features
