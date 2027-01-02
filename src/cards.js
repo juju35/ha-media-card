@@ -827,6 +827,30 @@ export class MediaBase extends HTMLElement {
     }
   }
 
+  // A player that stopped and keeps its title: « Last played », never taken for the track under way (#75). Its date only when
+  // the player tells it: its own `last_played`, or the time of its last position, as long as that is from before it stopped.
+  _lastPlayed(s) {
+    const a = s?.attributes || {};
+    if (!a.media_title || !(s.state === "idle" || isOff(s))) return "";
+    const stopped = Date.parse(s.last_changed || "");
+    const at = Date.parse(a.media_position_updated_at || "");
+    const told = Date.parse(a.last_played || a.media_last_played || "");
+    const t = Number.isFinite(told) ? told : Number.isFinite(at) && at <= stopped + 2000 ? at : Number.NaN;
+    return `<div class="last">${esc([this._t("last_played"), this._ago(t)].filter(Boolean).join(" · "))}</div>`;
+  }
+
+  // "21:40" today, "yesterday 21:40", else "28 Dec, 21:40".
+  _ago(t) {
+    if (!Number.isFinite(t) || t > Date.now() + 60000) return "";
+    const loc = lang(this._hass, this._config);
+    const d = new Date(t);
+    const now = new Date(Date.now());
+    const time = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" }).format(d);
+    if (d.toDateString() === now.toDateString()) return time;
+    if (d.toDateString() === new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toDateString()) return `${new Intl.RelativeTimeFormat(loc, { numeric: "auto" }).format(-1, "day")} ${time}`;
+    return new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+  }
+
   _meta(s, id = "") {
     const a = s?.attributes || {};
     const title = a.media_title || (s?.state === "on" || s?.state === "idle" ? a.source || a.app_name : "") || this._t("nothing_playing");
@@ -834,7 +858,7 @@ export class MediaBase extends HTMLElement {
     const extra = [a.media_album_name];
     if (Number(a.queue_size) > 1 && Number.isFinite(Number(a.queue_position))) extra.push(this._t("track_of", { n: a.queue_position, total: a.queue_size }));
     const album = extra.filter(Boolean).join(" · ");
-    return `<div class="meta">${this._mt("track", title, ` title="${esc(title)}"`)}${artist ? this._mt("artist", artist) : ""}${album ? this._mt("album", album) : ""}</div>`;
+    return `<div class="meta">${this._lastPlayed(s)}${this._mt("track", title, ` title="${esc(title)}"`)}${artist ? this._mt("artist", artist) : ""}${album ? this._mt("album", album) : ""}</div>`;
   }
 
   // `own`: the bar and the time name their player (several players in the card), painted from its own position.
